@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Extracted package working copies — the zips in packages/ are the tracked artifact
+packages/repo-atlas-*/
+
+# Raw Drive downloads (regenerable; their extraction in .drive-review/ is tracked)
+google_drive/

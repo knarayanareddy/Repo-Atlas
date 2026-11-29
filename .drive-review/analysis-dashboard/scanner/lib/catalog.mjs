@@ -1,0 +1,183 @@
+// Static knowledge tables used by the deterministic analyzer.
+// Keys are lower-case package names (npm / PyPI / crates / Go module prefixes).
+
+const svc = (label, kind, what) => ({ label, kind, what });
+
+/** Packages that imply a data store or an outside service. kind: 'datastore' | 'external' */
+export const SERVICES = {
+  // payments / comms
+  stripe: svc('Stripe', 'external', 'payments'),
+  twilio: svc('Twilio', 'external', 'SMS / voice messaging'),
+  '@sendgrid/mail': svc('SendGrid', 'external', 'transactional email'),
+  sendgrid: svc('SendGrid', 'external', 'transactional email'),
+  resend: svc('Resend', 'external', 'transactional email'),
+  nodemailer: svc('Email (SMTP)', 'external', 'sending email'),
+  '@slack/bolt': svc('Slack', 'external', 'Slack workspace'),
+  '@slack/web-api': svc('Slack', 'external', 'Slack workspace'),
+  slack_sdk: svc('Slack', 'external', 'Slack workspace'),
+  'slack-bolt': svc('Slack', 'external', 'Slack workspace'),
+  'discord.js': svc('Discord', 'external', 'Discord'),
+  'discord.py': svc('Discord', 'external', 'Discord'),
+  telegraf: svc('Telegram', 'external', 'Telegram'),
+  'python-telegram-bot': svc('Telegram', 'external', 'Telegram'),
+  praw: svc('Reddit API', 'external', 'Reddit'),
+  '@devvit/public-api': svc('Reddit (Devvit)', 'external', 'Reddit platform'),
+  tweepy: svc('X / Twitter API', 'external', 'X / Twitter'),
+  // AI model providers
+  openai: svc('OpenAI API', 'external', 'hosted AI models'),
+  '@anthropic-ai/sdk': svc('Anthropic API', 'external', 'hosted AI models'),
+  anthropic: svc('Anthropic API', 'external', 'hosted AI models'),
+  '@google/generative-ai': svc('Google Gemini API', 'external', 'hosted AI models'),
+  '@google/genai': svc('Google Gemini API', 'external', 'hosted AI models'),
+  'google-generativeai': svc('Google Gemini API', 'external', 'hosted AI models'),
+  'google-genai': svc('Google Gemini API', 'external', 'hosted AI models'),
+  ollama: svc('Ollama (local model server)', 'external', 'locally hosted AI models'),
+  groq: svc('Groq API', 'external', 'hosted AI models'),
+  cohere: svc('Cohere API', 'external', 'hosted AI models'),
+  mistralai: svc('Mistral API', 'external', 'hosted AI models'),
+  replicate: svc('Replicate', 'external', 'hosted AI models'),
+  huggingface_hub: svc('Hugging Face Hub', 'external', 'model / dataset hub'),
+  '@huggingface/inference': svc('Hugging Face Inference', 'external', 'hosted AI models'),
+  elevenlabs: svc('ElevenLabs', 'external', 'speech synthesis'),
+  // backend-as-a-service / cloud
+  '@supabase/supabase-js': svc('Supabase', 'external', 'hosted Postgres / auth / storage'),
+  supabase: svc('Supabase', 'external', 'hosted Postgres / auth / storage'),
+  firebase: svc('Firebase', 'external', 'hosted backend services'),
+  'firebase-admin': svc('Firebase', 'external', 'hosted backend services'),
+  boto3: svc('AWS', 'external', 'Amazon Web Services'),
+  '@aws-sdk/': svc('AWS', 'external', 'Amazon Web Services'),
+  '@google-cloud/': svc('Google Cloud', 'external', 'Google Cloud services'),
+  'google-cloud-': svc('Google Cloud', 'external', 'Google Cloud services'),
+  '@azure/': svc('Azure', 'external', 'Microsoft Azure services'),
+  '@vercel/': svc('Vercel platform', 'external', 'Vercel hosting services'),
+  // chains
+  '@solana/web3.js': svc('Solana network', 'external', 'Solana blockchain'),
+  '@coral-xyz/anchor': svc('Solana network', 'external', 'Solana blockchain'),
+  'solana-sdk': svc('Solana network', 'external', 'Solana blockchain'),
+  'solana-program': svc('Solana network', 'external', 'Solana blockchain'),
+  'anchor-lang': svc('Solana network', 'external', 'Solana blockchain'),
+  solders: svc('Solana network', 'external', 'Solana blockchain'),
+  ethers: svc('Ethereum / EVM chain', 'external', 'EVM blockchain'),
+  web3: svc('Ethereum / EVM chain', 'external', 'EVM blockchain'),
+  viem: svc('Ethereum / EVM chain', 'external', 'EVM blockchain'),
+  mqtt: svc('MQTT broker', 'external', 'device messaging'),
+  'paho-mqtt': svc('MQTT broker', 'external', 'device messaging'),
+  // data stores
+  sqlite3: svc('SQLite database', 'datastore', 'embedded SQL database'),
+  'better-sqlite3': svc('SQLite database', 'datastore', 'embedded SQL database'),
+  sqlite: svc('SQLite database', 'datastore', 'embedded SQL database'),
+  rusqlite: svc('SQLite database', 'datastore', 'embedded SQL database'),
+  'go-sqlite3': svc('SQLite database', 'datastore', 'embedded SQL database'),
+  aiosqlite: svc('SQLite database', 'datastore', 'embedded SQL database'),
+  pg: svc('PostgreSQL', 'datastore', 'SQL database'),
+  postgres: svc('PostgreSQL', 'datastore', 'SQL database'),
+  psycopg2: svc('PostgreSQL', 'datastore', 'SQL database'),
+  psycopg: svc('PostgreSQL', 'datastore', 'SQL database'),
+  asyncpg: svc('PostgreSQL', 'datastore', 'SQL database'),
+  'tokio-postgres': svc('PostgreSQL', 'datastore', 'SQL database'),
+  mysql: svc('MySQL', 'datastore', 'SQL database'),
+  mysql2: svc('MySQL', 'datastore', 'SQL database'),
+  pymysql: svc('MySQL', 'datastore', 'SQL database'),
+  mongodb: svc('MongoDB', 'datastore', 'document database'),
+  mongoose: svc('MongoDB', 'datastore', 'document database'),
+  pymongo: svc('MongoDB', 'datastore', 'document database'),
+  redis: svc('Redis', 'datastore', 'in-memory store / queue'),
+  ioredis: svc('Redis', 'datastore', 'in-memory store / queue'),
+  '@prisma/client': svc('Database via Prisma', 'datastore', 'database through the Prisma ORM'),
+  prisma: svc('Database via Prisma', 'datastore', 'database through the Prisma ORM'),
+  sqlalchemy: svc('SQL database (SQLAlchemy)', 'datastore', 'database through SQLAlchemy'),
+  'drizzle-orm': svc('Database via Drizzle', 'datastore', 'database through the Drizzle ORM'),
+  typeorm: svc('Database via TypeORM', 'datastore', 'database through TypeORM'),
+  sequelize: svc('Database via Sequelize', 'datastore', 'database through Sequelize'),
+  knex: svc('Database via Knex', 'datastore', 'SQL query builder'),
+  sqlx: svc('SQL database (sqlx)', 'datastore', 'SQL database'),
+  diesel: svc('SQL database (Diesel)', 'datastore', 'SQL database'),
+  duckdb: svc('DuckDB', 'datastore', 'embedded analytics database'),
+  chromadb: svc('Chroma vector store', 'datastore', 'vector database'),
+  'qdrant-client': svc('Qdrant vector store', 'datastore', 'vector database'),
+  '@pinecone-database/pinecone': svc('Pinecone vector store', 'datastore', 'vector database'),
+  lancedb: svc('LanceDB', 'datastore', 'vector database'),
+  dexie: svc('Browser IndexedDB', 'datastore', 'in-browser database'),
+  localforage: svc('Browser storage', 'datastore', 'in-browser storage'),
+  'database/sql': svc('SQL database (database/sql)', 'datastore', 'SQL database'),
+};
+
+/** Look up a service by package name (supports prefix keys ending in "/" or "-"). */
+export function serviceFor(name) {
+  const n = name.toLowerCase();
+  if (SERVICES[n]) return SERVICES[n];
+  for (const k of Object.keys(SERVICES)) if ((k.endsWith('/') || k.endsWith('-')) && n.startsWith(k)) return SERVICES[k];
+  return null;
+}
+
+const fw = (label, cat) => ({ label, cat });
+/** Frameworks / libraries that describe *how* a project is built (not map nodes). */
+export const FRAMEWORKS = {
+  react: fw('React', 'ui'),
+  next: fw('Next.js', 'ui'),
+  vue: fw('Vue', 'ui'),
+  svelte: fw('Svelte', 'ui'),
+  '@sveltejs/kit': fw('SvelteKit', 'ui'),
+  'react-native': fw('React Native', 'mobile'),
+  expo: fw('Expo', 'mobile'),
+  electron: fw('Electron', 'desktop'),
+  '@tauri-apps/api': fw('Tauri', 'desktop'),
+  tailwindcss: fw('Tailwind CSS', 'ui'),
+  vite: fw('Vite', 'build'),
+  three: fw('three.js', '3d'),
+  '@react-three/fiber': fw('React Three Fiber', '3d'),
+  'phaser': fw('Phaser', 'game'),
+  'pixi.js': fw('PixiJS', 'game'),
+  express: fw('Express', 'server'),
+  fastify: fw('Fastify', 'server'),
+  koa: fw('Koa', 'server'),
+  hono: fw('Hono', 'server'),
+  '@nestjs/core': fw('NestJS', 'server'),
+  fastapi: fw('FastAPI', 'server'),
+  flask: fw('Flask', 'server'),
+  django: fw('Django', 'server'),
+  uvicorn: fw('Uvicorn', 'server'),
+  streamlit: fw('Streamlit', 'ui'),
+  gradio: fw('Gradio', 'ui'),
+  axum: fw('Axum', 'server'),
+  'actix-web': fw('Actix Web', 'server'),
+  'gin-gonic/gin': fw('Gin', 'server'),
+  click: fw('Click', 'cli'),
+  typer: fw('Typer', 'cli'),
+  commander: fw('Commander', 'cli'),
+  yargs: fw('yargs', 'cli'),
+  clap: fw('clap', 'cli'),
+  cobra: fw('Cobra', 'cli'),
+  pydantic: fw('Pydantic', 'validation'),
+  zod: fw('Zod', 'validation'),
+  pytest: fw('pytest', 'test'),
+  vitest: fw('Vitest', 'test'),
+  jest: fw('Jest', 'test'),
+  mocha: fw('Mocha', 'test'),
+  '@playwright/test': fw('Playwright', 'test'),
+  playwright: fw('Playwright', 'test'),
+  cypress: fw('Cypress', 'test'),
+  hypothesis: fw('Hypothesis', 'test'),
+  tokio: fw('Tokio', 'runtime'),
+  typescript: fw('TypeScript', 'lang'),
+  langchain: fw('LangChain', 'ai'),
+  langgraph: fw('LangGraph', 'ai'),
+  torch: fw('PyTorch', 'ml'),
+  transformers: fw('Transformers', 'ml'),
+  numpy: fw('NumPy', 'ml'),
+  pandas: fw('pandas', 'data'),
+  'scikit-learn': fw('scikit-learn', 'ml'),
+  qiskit: fw('Qiskit', 'ml'),
+  '@modelcontextprotocol/sdk': fw('MCP SDK', 'ai'),
+  mcp: fw('MCP SDK', 'ai'),
+};
+
+export const AUTH_LIBS = ['passport', 'jsonwebtoken', 'jose', 'next-auth', '@auth/core', 'bcrypt', 'bcryptjs', 'argon2', 'authlib', 'python-jose', 'pyjwt', 'passlib', 'oauthlib', 'ed25519-dalek', 'ring', 'cryptography', 'pynacl', 'helmet', 'cors'];
+export const OBS_LIBS = ['@sentry/node', '@sentry/browser', '@sentry/react', 'sentry-sdk', 'winston', 'pino', 'bunyan', 'structlog', 'loguru', 'prom-client', 'prometheus-client', 'opentelemetry', '@opentelemetry/api', 'tracing', 'tracing-subscriber', 'log', 'env_logger', 'logrus', 'zap', 'slog', 'datadog', 'dd-trace'];
+export const SECURITY_CI = /(codeql|trivy|bandit|semgrep|gitleaks|trufflehog|npm audit|pip-audit|cargo[- ]audit|cargo deny|snyk|dependency-review|scorecard|osv-scanner|safety check|govulncheck)/i;
+
+export const NODE_BUILTINS = new Set(['assert', 'buffer', 'child_process', 'cluster', 'crypto', 'dgram', 'dns', 'events', 'fs', 'http', 'http2', 'https', 'net', 'os', 'path', 'perf_hooks', 'process', 'querystring', 'readline', 'stream', 'string_decoder', 'timers', 'tls', 'url', 'util', 'v8', 'vm', 'worker_threads', 'zlib', 'module', 'test']);
+
+export const STDLIB_PY = new Set(
+  ('abc argparse array ast asyncio atexit base64 bisect builtins bz2 calendar cmd codecs collections colorsys concurrent configparser contextlib copy csv ctypes dataclasses datetime decimal difflib dis email enum errno fcntl filecmp fnmatch fractions ftplib functools gc getopt getpass glob gzip hashlib heapq hmac html http imaplib importlib inspect io ipaddress itertools json keyword linecache locale logging lzma math mimetypes multiprocessing numbers operator os pathlib pickle pkgutil platform pprint queue random re resource sched secrets select shelve shlex shutil signal smtplib socket socketserver sqlite3 ssl stat statistics string struct subprocess sys sysconfig tarfile tempfile textwrap threading time timeit tkinter token tomllib traceback types typing unicodedata unittest urllib uuid venv warnings weakref webbrowser xml zipfile zlib zoneinfo __future__ dbm').split(' '),
+);
