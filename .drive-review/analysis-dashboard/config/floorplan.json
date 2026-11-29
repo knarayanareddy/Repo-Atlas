@@ -1,0 +1,26 @@
+{
+  "repo": "https://github.com/haydenschmitty/floorplan",
+  "inspectedAt": "2026-11-28",
+  "license": "MIT (per GitHub repository metadata and README badge)",
+  "whatItIs": "A Claude Code / Codex plugin. An LLM agent reads a codebase and names every part and file in plain English; bundled zero-dependency Node scripts do the mechanical scan (files, imports, routes, requests) and lay out an interactive map written to a local floorplan/ folder.",
+  "capabilities": [
+    "Zoomable map from whole app down to parts, files and endpoints",
+    "Matches web requests in the frontend to server endpoints, even across repos",
+    "Plain-English naming of parts, with a developer view",
+    "'Start from a screen' flows, an Ask bar, Recent work, exportable single-file HTML",
+    "Health check for common mistakes (keys in code, open Supabase/Firebase rules, unauthenticated endpoints), described as 'a check, not an audit'"
+  ],
+  "decision": "Not reused.",
+  "reasons": [
+    "Its naming and descriptions are produced by Claude or Codex; this project must work deterministically with no paid LLM or API key.",
+    "It is designed to be run inside the project being mapped and writes a floorplan/ folder (and optionally CLAUDE.local.md) there; this project must not modify the analysed repositories.",
+    "It maps one app at a time into its own viewer; this project needs a portfolio dashboard, stage and readiness evidence, repo comparison and fact/inference/unknown labelling, which would not be reusable from it."
+  ],
+  "adopted": [
+    "Request-to-endpoint matching idea: client calls are matched to server routes and shown as an inferred connection.",
+    "Plain-English node explanations with the exact source files behind each node.",
+    "Flows that start at an entry point (a screen or command) and follow connections to data and outside services.",
+    "A health-check framing that is explicitly 'a check, not an audit' (applied here as separate readiness evidence, never a certificate)."
+  ],
+  "notLearnedFromFloorplan": "No Floorplan code was copied or executed. Only its public README/metadata was read, so details of its connection matching beyond the README summary are unverified."
+}

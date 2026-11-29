@@ -1,0 +1,12 @@
+[
+  {"owner": "knarayanareddy", "name": "sdlc-framework", "why": "Framework (JS): prompt/verification pipeline — represents spec+code framework type."},
+  {"owner": "knarayanareddy", "name": "Invitz", "why": "Product app (TypeScript): event-sharing platform — represents a user-facing product prototype."},
+  {"owner": "knarayanareddy", "name": "listguard", "why": "Backend service (Python): marketplace Trust & Safety control plane — represents a compliance/security service."},
+  {"owner": "knarayanareddy", "name": "dutch-tutor-dataset", "why": "Data/ML tooling (Python): dataset generator + SQLite lexicon — represents data pipeline type."},
+  {"owner": "knarayanareddy", "name": "toolscour", "why": "Visualisation platform (JS): 3D explorer for AI tools — represents a frontend-heavy explorer."},
+  {"owner": "knarayanareddy", "name": "dreamswarm", "why": "Infrastructure (Rust): multi-repo agent swarm coordinator — represents systems/infra in a non-JS/Python stack."},
+  {"owner": "knarayanareddy", "name": "evidenceforge", "why": "Backend engine (Python): document-intelligence with provenance — represents an evidence-heavy engine."},
+  {"owner": "knarayanareddy", "name": "Aeroscribe", "why": "Domain app (TypeScript): autonomous aerospace research lab — represents a domain product."},
+  {"owner": "knarayanareddy", "name": "viscous-meshing", "why": "Spec/design-stage project (no primary language): phased specifications — represents the spec-only end of the stage spectrum."},
+  {"owner": "knarayanareddy", "name": "AI-Arsenal", "why": "Knowledge/encyclopedia (JS): machine-readable AI field encyclopedia — represents a docs/data-heavy repo."}
+]
