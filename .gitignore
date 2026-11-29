@@ -3,8 +3,7 @@ dist/
 .DS_Store
 *.log
 
-# Extracted package working copies — the zips in packages/ are the tracked artifact
-packages/repo-atlas-*/
+# node_modules/ and dist/ inside the packaged folders are ignored by their own .gitignore
 
 # Raw Drive downloads (regenerable; their extraction in .drive-review/ is tracked)
 google_drive/

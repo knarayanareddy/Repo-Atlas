@@ -17,6 +17,15 @@ for a new repository. The other two re-derive everything from the repository at 
 If the goal is to run this across 190 repositories and keep it current, only a scanner-backed build
 qualifies.
 
+## Folders vs zips
+
+- **The folders** (`repo-atlas-dashboard/`, `repo-atlas-visualizer/`, `repo-atlas-combined/`) are the
+  source, tracked in this repository so you can browse and diff them directly. They carry no `.git`
+  of their own — a nested repository would make git store a pointer instead of the files.
+- **The zips** are the same three builds as standalone git repositories: committed on `main`, with
+  `origin` already set to `https://github.com/knarayanareddy/<name>.git`. Unzip one and it is ready
+  to publish.
+
 ## Publishing them
 
 GitHub repo creation is not permitted with the current connection (the token has no
@@ -24,16 +33,17 @@ GitHub repo creation is not permitted with the current connection (the token has
 these were not created on GitHub. To publish, create three empty private repos and push:
 
 ```bash
-cd repo-atlas-dashboard  && git push -u origin main
-cd repo-atlas-visualizer && git push -u origin main
-cd repo-atlas-combined   && git push -u origin main
+unzip repo-atlas-dashboard.zip  -d push-dashboard  && cd push-dashboard  && git push -u origin main
+unzip repo-atlas-visualizer.zip -d push-visualizer && cd push-visualizer && git push -u origin main
+unzip repo-atlas-combined.zip   -d push-combined   && cd push-combined   && git push -u origin main
 ```
 
-Remotes are already set to `https://github.com/knarayanareddy/<name>.git`; change them with
-`git remote set-url origin <url>` if you prefer different names. Or create and push in one step:
+Change the remote first with `git remote set-url origin <url>` if you prefer different names. Or
+create and push in one step from a folder:
 
 ```bash
-gh repo create knarayanareddy/repo-atlas-combined --private --source=repo-atlas-combined --push
+cd repo-atlas-combined && git init -b main && git add -A && git commit -m "Repo Atlas (combined)"
+gh repo create knarayanareddy/repo-atlas-combined --private --source=. --push
 ```
 
 ## Verifying any of them
