@@ -1,0 +1,9 @@
+@import "tailwindcss" source(none);
+
+/* Pin the sources Tailwind scans. Without this, Tailwind v4 auto-detects by
+   walking up to the git root and compiles classes out of node_modules and
+   whatever else happens to sit beside this project (~10 KB of dead CSS, and a
+   build that depends on where the folder lives). */
+@source "../index.html";
+@source "./**/*.{ts,tsx,js,jsx,css,html}";
+@source "../public/**/*.{svg,html,webmanifest}";

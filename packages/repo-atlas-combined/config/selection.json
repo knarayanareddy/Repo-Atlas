@@ -1,0 +1,12 @@
+[
+  { "name": "sdlc-framework", "bucket": "methodology / prompt framework", "reason": "A prompt-and-verification framework (JavaScript, ~1 MB) rather than a conventional app: tests how the atlas handles process/docs-heavy repos. Recently pushed. Chosen from GitHub metadata before scanning." },
+  { "name": "Invitz", "bucket": "web application", "reason": "A TypeScript web app (event link → community routing) with a user-facing flow and likely external services. Represents the typical front-end product project. Chosen from metadata." },
+  { "name": "listguard", "bucket": "backend / compliance service", "reason": "Small Python backend for marketplace trust & safety ingestion (EU DSA). A compact, domain-specific service that is likely to show handlers → store flows. Chosen from metadata." },
+  { "name": "dutch-tutor-dataset", "bucket": "data pipeline", "reason": "Python dataset generator with a SQLite lexicon and validation gate; large (~42 MB) and data-heavy. Represents data/ML pipeline projects. Chosen from metadata." },
+  { "name": "dreamswarm", "bucket": "systems language / agent orchestration", "reason": "Rust multi-agent coordination project: the only systems-language app in the set, with a different build/test toolchain (Cargo). Chosen from metadata." },
+  { "name": "model-evidence", "bucket": "spec / design only", "reason": "19 KB repo described as 'design-stage' with no detected language: the likely 'spec only' end of the stage spectrum. Chosen from metadata." },
+  { "name": "whispering-grove", "bucket": "game", "reason": "A MapleStory-inspired JavaScript action game: interactive/browser project without a backend, unlike the others. Chosen from metadata." },
+  { "name": "agent-flight-recorder", "bucket": "developer tool / library", "reason": "Python tool for deterministic run recording and replay; a tooling project where tests/CI evidence is likely to exist. Chosen from metadata." },
+  { "name": "so101-domain-operator", "bucket": "hardware / multi-stage pipeline", "reason": "TypeScript robot operator described as Script → Voice → Perception → Verification → Ledger: an explicit end-to-end flow to test flow mapping. Chosen from metadata." },
+  { "name": "DIGITAL-WILL", "bucket": "security-sensitive self-hosted tool (Go)", "reason": "Go dead-man's-switch tool with cryptographic claims: the only Go project, and a good case for separating README claims from evidence. Chosen from metadata." }
+]
