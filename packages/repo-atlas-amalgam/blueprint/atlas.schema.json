@@ -1,0 +1,2282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo-atlas.local/atlas.schema.json",
+  "title": "Repo Atlas output format",
+  "description": "Contract for src/data/atlas.json. Blocks marked 'v0.2 addition' are optional so existing v0.1 scans still validate; new scans must include them.",
+  "type": "object",
+  "required": [
+    "schema",
+    "generatedAt",
+    "tool",
+    "profile",
+    "discovery",
+    "selection",
+    "evidenceCheck",
+    "catalog",
+    "repos",
+    "criteria"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "v2 adds NodeStatus (nodes[].build), C4 levels, DORA, Scorecard coverage and the per-repository pathway/gate."
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "user",
+        "url"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "user": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "discovery": {
+      "type": "object",
+      "required": [
+        "mode",
+        "authenticated",
+        "total",
+        "limitations"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "mode": {
+          "enum": [
+            "api",
+            "cache",
+            "none"
+          ]
+        },
+        "authenticated": {
+          "type": "boolean"
+        },
+        "fetchedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "apiRemaining": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "owned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "forks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "private": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "archived": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "target",
+        "method",
+        "count",
+        "failures"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "target": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "method": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "error"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidenceCheck": {
+      "type": "object",
+      "required": [
+        "refs",
+        "invalid"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "refs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalid": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Must be 0 for a scan to be accepted."
+        }
+      }
+    },
+    "floorplan": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "repo",
+        "inspectedAt",
+        "license",
+        "whatItIs",
+        "capabilities",
+        "decision",
+        "reasons",
+        "adopted"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "inspectedAt": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "whatItIs": {
+          "type": "string"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision": {
+          "type": "string"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "adopted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notLearnedFromFloorplan": {
+          "type": "string"
+        }
+      }
+    },
+    "catalog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "url",
+          "selected"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sizeKB": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pushedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fork": {
+            "type": "boolean"
+          },
+          "private": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "stars": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "selected": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "repos": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/Repo"
+      }
+    },
+    "criteria": {
+      "type": "object",
+      "required": [
+        "tripwire",
+        "osps",
+        "instruments",
+        "notes"
+      ],
+      "properties": {
+        "tripwire": {
+          "type": "object",
+          "required": [
+            "source",
+            "commit",
+            "version",
+            "rules"
+          ],
+          "properties": {
+            "rules": {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "severity",
+                  "class",
+                  "title",
+                  "why",
+                  "port"
+                ],
+                "properties": {
+                  "port": {
+                    "enum": [
+                      "pattern-port",
+                      "not-ported"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "osps": {
+          "type": "object",
+          "required": [
+            "source",
+            "total",
+            "byLevel",
+            "used"
+          ],
+          "properties": {
+            "total": {
+              "const": 64
+            }
+          }
+        },
+        "instruments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "facet",
+              "instrument",
+              "mode",
+              "use"
+            ]
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Evidence": {
+      "enum": [
+        "observed",
+        "inferred",
+        "unknown"
+      ]
+    },
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "CheckState": {
+      "enum": [
+        "present",
+        "partial",
+        "not-found",
+        "unknown"
+      ]
+    },
+    "StageValue": {
+      "enum": [
+        "spec only",
+        "scaffold",
+        "prototype",
+        "pilot/beta",
+        "deployed/in use",
+        "archived",
+        "unknown"
+      ],
+      "description": "Five rungs plus two off-ladder states. See BLUEPRINT.md \u00a72.3."
+    },
+    "Ref": {
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "Finding": {
+      "type": "object",
+      "required": [
+        "kind",
+        "text",
+        "confidence",
+        "refs"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "enum": [
+            "file",
+            "sampled-files",
+            "git-history",
+            "github-metadata",
+            "tree-absence"
+          ],
+          "description": "Where an observation came from when it is not a file line. Required for `observed` findings with no refs."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "observed"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "refs"
+                ],
+                "properties": {
+                  "refs": {
+                    "type": "array",
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              }
+            ]
+          },
+          "description": "An observed finding must either cite a location or declare where it came from. Git history, GitHub metadata and absence statements have no line to cite, so they must set `source` instead of an empty refs array."
+        }
+      ]
+    },
+    "MapNode": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "status",
+        "layer",
+        "explanation",
+        "basis",
+        "files"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "entry",
+            "component",
+            "datastore",
+            "external",
+            "document",
+            "planned",
+            "workflow",
+            "trigger",
+            "step",
+            "target",
+            "unknown",
+            "screen",
+            "api",
+            "module",
+            "cli",
+            "store",
+            "package"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Graph depth 0-5; mapped onto the four C4 levels in BLUEPRINT.md \u00a72.2"
+        },
+        "role": {
+          "type": "string"
+        },
+        "roleConfidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "fileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "readCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "method",
+              "path",
+              "ref"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "method": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "ref": {
+                "$ref": "#/$defs/Ref"
+              }
+            }
+          }
+        },
+        "recent": {
+          "type": "boolean",
+          "description": "v0.2 addition: touched in the recent window"
+        },
+        "build": {
+          "$ref": "#/$defs/NodeBuild"
+        }
+      }
+    },
+    "MapEdge": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "to",
+        "status",
+        "label",
+        "refs",
+        "count"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "label": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "inferred"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "description": "An inferred edge must state the rule that produced it."
+        }
+      ]
+    },
+    "Flow": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "confidence",
+        "evidence",
+        "steps",
+        "note"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "evidence": {
+          "enum": [
+            "observed",
+            "mixed"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "node"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "node": {
+                "type": "string"
+              },
+              "via": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "GraphData": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges",
+        "flows"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MapNode"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MapEdge"
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Flow"
+          }
+        },
+        "kind": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Check": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "state",
+        "detail",
+        "refs",
+        "confidence",
+        "kind"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/CheckState"
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "kind": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "source": {
+          "enum": [
+            "file",
+            "sampled-files",
+            "git-history",
+            "github-metadata",
+            "tree-absence"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "observed"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "refs"
+                ],
+                "properties": {
+                  "refs": {
+                    "type": "array",
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Dimension": {
+      "type": "object",
+      "required": [
+        "checks",
+        "tally"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          }
+        },
+        "tally": {
+          "type": "object",
+          "required": [
+            "present",
+            "partial",
+            "notFound",
+            "unknown"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "present": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "partial": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "notFound": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "gate": {
+          "type": "object",
+          "required": [
+            "blockedBy",
+            "open"
+          ],
+          "properties": {
+            "blockedBy": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "open": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "HealthFinding": {
+      "type": "object",
+      "required": [
+        "id",
+        "severity",
+        "basis",
+        "title",
+        "detail",
+        "fix"
+      ],
+      "additionalProperties": true,
+      "description": "v0.2 addition. Floorplan-style finding with a paste-ready fix.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "title": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "node": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fix": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "Repo": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "fullName",
+        "url",
+        "selection",
+        "scan",
+        "kind",
+        "stage",
+        "summary",
+        "readiness",
+        "architecture",
+        "delivery",
+        "entries",
+        "endpoints",
+        "workflows",
+        "unknowns",
+        "tree",
+        "c4",
+        "dora",
+        "scorecard",
+        "pathway"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "fullName": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "private": {
+          "type": "boolean"
+        },
+        "fork": {
+          "type": "boolean"
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "homepage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "githubLanguage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stars": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "defaultBranch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pushedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema": {
+          "type": "integer"
+        },
+        "selection": {
+          "type": "object",
+          "required": [
+            "reason"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bucket": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "scan": {
+          "type": "object",
+          "required": [
+            "date",
+            "commit",
+            "method",
+            "treeFiles",
+            "sourceFiles",
+            "history"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "date": {
+              "type": "string"
+            },
+            "commit": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "sha",
+                "date",
+                "subject"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "sha": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                }
+              }
+            },
+            "method": {
+              "type": "string"
+            },
+            "treeFiles": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ignoredFiles": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sourceFiles": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sourceFilesRead": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "filesRead": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "history": {
+              "type": "object",
+              "required": [
+                "count"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "first": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "last": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "authors": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "truncated": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "lastCommitAgeDays": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "object",
+          "required": [
+            "primary",
+            "all"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "primary": {
+              "type": "string"
+            },
+            "all": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "why",
+                  "refs"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "why": {
+                    "type": "string"
+                  },
+                  "refs": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/Ref"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "percent"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "percent": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "stack": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "cat"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "cat": {
+                "type": "string"
+              },
+              "ref": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "stage": {
+          "type": "object",
+          "required": [
+            "value",
+            "confidence",
+            "why",
+            "signals",
+            "wouldChange",
+            "caveat"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/StageValue"
+            },
+            "confidence": {
+              "$ref": "#/$defs/Confidence"
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            },
+            "signals": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Finding"
+              }
+            },
+            "wouldChange": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveat": {
+              "type": "string"
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "required": [
+            "inference",
+            "facts",
+            "claims"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "headline": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "headlineSource": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inference": {
+              "$ref": "#/$defs/Finding"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Finding"
+              }
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Finding"
+              }
+            }
+          }
+        },
+        "readiness": {
+          "type": "object",
+          "required": [
+            "functionality",
+            "testsCI",
+            "buildDeploy",
+            "security",
+            "operations",
+            "documentation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "functionality": {
+              "$ref": "#/$defs/Dimension"
+            },
+            "testsCI": {
+              "$ref": "#/$defs/Dimension"
+            },
+            "buildDeploy": {
+              "$ref": "#/$defs/Dimension"
+            },
+            "security": {
+              "$ref": "#/$defs/Dimension"
+            },
+            "operations": {
+              "$ref": "#/$defs/Dimension"
+            },
+            "documentation": {
+              "$ref": "#/$defs/Dimension"
+            }
+          }
+        },
+        "architecture": {
+          "$ref": "#/$defs/GraphData"
+        },
+        "delivery": {
+          "$ref": "#/$defs/GraphData"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "kind"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "file": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "method",
+              "path",
+              "ref"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "method": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "ref": {
+                "$ref": "#/$defs/Ref"
+              }
+            }
+          }
+        },
+        "workflows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "name",
+              "triggers",
+              "stepCategories"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "triggers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stepCategories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tree": {
+          "type": "object",
+          "required": [
+            "topLevel",
+            "docs"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "topLevel": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "docs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "c4": {
+          "$ref": "#/$defs/C4"
+        },
+        "health": {
+          "type": "object",
+          "description": "v0.2 addition. See BLUEPRINT.md \u00a76.",
+          "required": [
+            "checks",
+            "caveat"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "checks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/HealthFinding"
+              }
+            },
+            "important": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveat": {
+              "type": "string",
+              "description": "Must state this is a check, not an audit."
+            }
+          }
+        },
+        "recent": {
+          "type": "object",
+          "description": "v0.2 addition. See BLUEPRINT.md \u00a77.",
+          "required": [
+            "window",
+            "commits",
+            "touchedNodes"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "window": {
+              "type": "string"
+            },
+            "commits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "sha",
+                  "date",
+                  "subject"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "sha": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "subject": {
+                    "type": "string"
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "touchedNodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "drift": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "v0.2 addition: in-app update check.",
+          "required": [
+            "behind",
+            "checkedAt"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "behind": {
+              "type": "boolean"
+            },
+            "remoteSha": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "localSha": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "checkedAt": {
+              "type": "string"
+            }
+          }
+        },
+        "scorecard": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/ScorecardCheck"
+          }
+        },
+        "dora": {
+          "$ref": "#/$defs/Dora"
+        },
+        "pathway": {
+          "$ref": "#/$defs/Pathway"
+        }
+      }
+    },
+    "NodeBuild": {
+      "type": "object",
+      "required": [
+        "state",
+        "why",
+        "confidence",
+        "kind",
+        "refs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "built",
+            "partial",
+            "mock",
+            "planned",
+            "broken",
+            "unknown"
+          ],
+          "description": "Floorplan-derived NodeStatus. built = source present, no unresolved imports or placeholders (NOT proof it runs)."
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "kind": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "GateCheck": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Exactly one of tripwire\u2019s three check kinds."
+    },
+    "PathwayItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "facet",
+        "instrument",
+        "check",
+        "finding",
+        "evidence",
+        "why",
+        "change",
+        "verify",
+        "effort",
+        "blocking",
+        "status",
+        "severity",
+        "dimension",
+        "criterion"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[^/]+/[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facet": {
+          "enum": [
+            "security",
+            "supply-chain",
+            "client-side",
+            "web-protocol",
+            "data-isolation",
+            "resource-exhaustion",
+            "ai-and-llm",
+            "ui",
+            "ux",
+            "accessibility",
+            "performance",
+            "api-design",
+            "language-idiom",
+            "project-hygiene",
+            "documentation",
+            "delivery"
+          ]
+        },
+        "instrument": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "$ref": "#/$defs/GateCheck"
+        },
+        "finding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "text",
+            "confidence"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "observed",
+                "tree-absence"
+              ],
+              "description": "Never inferred."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "confidence": {
+              "$ref": "#/$defs/Confidence"
+            }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "refs"
+          ],
+          "properties": {
+            "refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Ref"
+              }
+            },
+            "absent": {
+              "type": "object",
+              "required": [
+                "lookedFor",
+                "statement"
+              ],
+              "properties": {
+                "lookedFor": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "anyOf": [
+            {
+              "properties": {
+                "refs": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "absent"
+              ]
+            }
+          ]
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verify": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effort": {
+          "enum": [
+            "trivial",
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        "blocking": {
+          "enum": [
+            "spec only",
+            "scaffold",
+            "prototype",
+            "pilot/beta",
+            "deployed/in use",
+            null
+          ]
+        },
+        "status": {
+          "enum": [
+            "open",
+            "unknown"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "dimension": {
+          "enum": [
+            "functionality",
+            "testsCI",
+            "buildDeploy",
+            "security",
+            "operations",
+            "documentation"
+          ]
+        },
+        "criterion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "Verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "version",
+        "agent",
+        "commit",
+        "criteria",
+        "summary",
+        "verdict"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "check",
+              "status",
+              "detail"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "check": {
+                "$ref": "#/$defs/GateCheck"
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "error"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total",
+            "pass",
+            "fail",
+            "error"
+          ],
+          "properties": {
+            "total": {
+              "type": "integer"
+            },
+            "pass": {
+              "type": "integer"
+            },
+            "fail": {
+              "type": "integer"
+            },
+            "error": {
+              "type": "integer"
+            }
+          }
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "error"
+          ]
+        }
+      },
+      "description": "Matches saaf-tripwire\u2019s verdict exactly. additionalProperties:false keeps timestamps out so the same commit gives byte-identical output."
+    },
+    "Pathway": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "stage",
+        "nextRung",
+        "manifest",
+        "manifestYaml",
+        "verdict",
+        "exitCode",
+        "items",
+        "gates",
+        "cannotDetermine",
+        "coverage"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "stage": {
+          "type": "string"
+        },
+        "nextRung": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "agent",
+            "criteria"
+          ],
+          "properties": {
+            "version": {
+              "const": 1
+            },
+            "agent": {
+              "type": "string"
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "title",
+                  "check"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "check": {
+                    "$ref": "#/$defs/GateCheck"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "manifestYaml": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "exitCode": {
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PathwayItem"
+          }
+        },
+        "gates": {
+          "type": "object",
+          "required": [
+            "functionality",
+            "testsCI",
+            "buildDeploy",
+            "security",
+            "operations",
+            "documentation"
+          ]
+        },
+        "cannotDetermine": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "topic",
+              "reason"
+            ],
+            "properties": {
+              "topic": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "required": [
+            "evaluated",
+            "notApplicable",
+            "notImplemented",
+            "sourceFiles",
+            "sourceFilesRead"
+          ]
+        }
+      }
+    },
+    "C4": {
+      "type": "object",
+      "required": [
+        "levels",
+        "context",
+        "containers",
+        "components",
+        "unassigned",
+        "code",
+        "note"
+      ],
+      "properties": {
+        "levels": {
+          "const": [
+            "context",
+            "container",
+            "component",
+            "code"
+          ]
+        },
+        "context": {
+          "type": "object",
+          "required": [
+            "system",
+            "people",
+            "systems"
+          ]
+        },
+        "containers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "label",
+              "dir",
+              "why",
+              "refs",
+              "nodeIds",
+              "status",
+              "confidence"
+            ]
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unassigned": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "code": {
+          "type": "array"
+        }
+      }
+    },
+    "Dora": {
+      "type": "object",
+      "required": [
+        "cadence",
+        "releases",
+        "leadTime",
+        "changeFailureProxy",
+        "mttr"
+      ],
+      "properties": {
+        "changeFailureProxy": {
+          "type": "object",
+          "required": [
+            "state",
+            "label"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "proxy",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "mttr": {
+          "type": "object",
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "unavailable"
+            }
+          }
+        }
+      }
+    },
+    "ScorecardCheck": {
+      "type": "object",
+      "required": [
+        "check",
+        "class",
+        "state",
+        "detail",
+        "refs"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "file",
+            "api",
+            "unknowable"
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/CheckState"
+        }
+      }
+    }
+  }
+}

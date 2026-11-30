@@ -1,0 +1,226 @@
+{
+ "source": "knarayanareddy/saaf-tripwire",
+ "commit": "56881691719bbaadbf096a3489f42efb1adddd87",
+ "version": "0.1.0",
+ "rules": [
+  {
+   "id": "TW-CI1",
+   "title": "Third-party GitHub Action not pinned to a full commit SHA",
+   "severity": "low",
+   "class": "supply-chain-and-release",
+   "why": "A mutable tag (@v2, @main) lets whoever controls the upstream repo swap the code that runs with your token (tj-actions, 2025).",
+   "seen_in": [
+    "Compliance-Report-Generator",
+    "agent-rogue-risk-assessor",
+    "demo-repository",
+    "saaf-guard"
+   ],
+   "module": "ci_pinned_actions.py"
+  },
+  {
+   "id": "TW-CI2",
+   "title": "Workflow injection or over-broad token scope",
+   "severity": "high",
+   "class": "supply-chain-and-release",
+   "why": "A PR title, issue body or branch name expanded into run: becomes shell code running with the repo token.",
+   "seen_in": [
+    "Compliance-Report-Generator",
+    "demo-repository",
+    "judging-found-controls"
+   ],
+   "module": "ci_workflow_injection.py"
+  },
+  {
+   "id": "TW-CI3",
+   "title": "CI guard can be replaced by a same-named module in the scanned repo",
+   "severity": "low",
+   "class": "supply-chain-and-release",
+   "why": "`python -m pkg` puts cwd first on sys.path; an auditee adds pkg/ to its repo and the gate always passes.",
+   "seen_in": [
+    "saaf-guard"
+   ],
+   "module": "ci_module_shadowing.py"
+  },
+  {
+   "id": "TW-DEP1",
+   "title": "Unpinned dependencies in a network-facing app or CI install",
+   "severity": "medium",
+   "class": "supply-chain-and-release",
+   "why": "Unpinned installs pull whatever version is newest at build time, so a hijacked or broken release ships straight into a running server.",
+   "seen_in": [
+    "Team-HighTable",
+    "Finding-analysis",
+    "PBC-Assistant-Isabelle---IA-AI-Hackathon",
+    "FieldworkOrchestration",
+    "saaf-living-map"
+   ],
+   "module": "dep_hygiene.py"
+  },
+  {
+   "id": "TW-FS1",
+   "title": "Tree walk follows symlinks / upload filename path traversal",
+   "severity": "medium",
+   "class": "data-isolation",
+   "why": "A scanned repo or upload with a symlink to ~/.ssh or ../../ makes the tool read operator files and ship them to the LLM or the caller.",
+   "seen_in": [
+    "llm_owasp",
+    "agent-rogue-risk-assessor",
+    "agent-drift-rater",
+    "OWASP-top-10-LLM-assessment"
+   ],
+   "module": "fs_symlink_traversal.py"
+  },
+  {
+   "id": "TW-GATE1",
+   "title": "Fail-open gate: failure is only logged, or unknown input defaults to PASS",
+   "severity": "high",
+   "class": "resource-exhaustion",
+   "why": "A crafted record (unknown PO, schema violation, NaN amount, AC-1 hidden behind AC-10, low-confidence hallucination) slips through a gate that logs instead of blocking, and is approved or paid.",
+   "seen_in": [
+    "threewaysecurity",
+    "CUEC_Crosscheck",
+    "three-way-match-audit",
+    "Audit-criteria",
+    "SAAF-Project",
+    "hallucination-detection-agent"
+   ],
+   "module": "gate_fail_open.py"
+  },
+  {
+   "id": "TW-KEY1",
+   "title": "Server secret reaches the browser",
+   "severity": "high",
+   "class": "client-side",
+   "why": "Anyone who can open the page (or any site via DNS rebinding) reads the operator's API key from the HTML form, template or JSON and spends or abuses it.",
+   "seen_in": [
+    "Finding-analysis"
+   ],
+   "module": "key_secret_to_client.py"
+  },
+  {
+   "id": "TW-LLM1",
+   "title": "Untrusted content reaches an LLM prompt without a fence",
+   "severity": "high",
+   "class": "ai-and-llm",
+   "why": "Auditee documents, files, tickets or scanned code can close a static delimiter (```, <document>, </untrusted_input x>) or forge an auditor block and steer the verdict (prompt injection).",
+   "seen_in": [
+    "llm_owasp",
+    "CUEC_Crosscheck",
+    "Track-2-Evidence-Collection-Extraction",
+    "OWASP-AI-Testing-Agent",
+    "joiners-movers-leavers-agent",
+    "Vendor_Guard"
+   ],
+   "module": "llm_unfenced_prompt.py"
+  },
+  {
+   "id": "TW-LLM2",
+   "title": "LLM verdict accepted without validation or quote check",
+   "severity": "high",
+   "class": "ai-and-llm",
+   "why": "A hallucinated or injected 'found: yes' / SUPPORTED / priority 4 / is_ai_system=false from the model becomes the audit verdict, because nothing checks the value against an allowlist or the source text.",
+   "seen_in": [
+    "judging-found-controls",
+    "hallucination-detection-agent",
+    "Compliance-Report-Generator",
+    "Vendor_Guard",
+    "SAAF-Project"
+   ],
+   "module": "llm_unvalidated_verdict.py"
+  },
+  {
+   "id": "TW-NET1",
+   "title": "Server listens on all interfaces with no authentication",
+   "severity": "medium",
+   "class": "web-protocol-and-auth",
+   "why": "Anyone on the same network (cafe Wi-Fi, office LAN, cloud VPC) can call every route, spend the API key and read or change data.",
+   "seen_in": [
+    "OWASP-top-10-LLM-assessment",
+    "SAAF-Project",
+    "PBC-Assistant-Isabelle---IA-AI-Hackathon",
+    "Track-4-Audit-Report-Generator"
+   ],
+   "module": "net_bind_all_noauth.py"
+  },
+  {
+   "id": "TW-NET2",
+   "title": "CORS allows any origin",
+   "severity": "medium",
+   "class": "web-protocol-and-auth",
+   "why": "Any web page the operator visits can call the API from their browser (even on localhost) and read the answers.",
+   "seen_in": [
+    "Agent-Auditor",
+    "PBC-Assistant-Isabelle---IA-AI-Hackathon",
+    "Team-HighTable"
+   ],
+   "module": "net_cors_wildcard.py"
+  },
+  {
+   "id": "TW-NET4",
+   "title": "Unauthenticated route deletes data or spends the LLM key",
+   "severity": "medium",
+   "class": "web-protocol-and-auth",
+   "why": "One anonymous request wipes evidence, resets the database or burns the operator's paid API quota.",
+   "seen_in": [
+    "SAAF-circuit-breaker",
+    "OWASP-top-10-LLM-assessment",
+    "PBC-Assistant-Isabelle---IA-AI-Hackathon",
+    "Track-4-Audit-Report-Generator"
+   ],
+   "module": "net_unauth_dangerous_route.py"
+  },
+  {
+   "id": "TW-NET5",
+   "title": "Server fetches a caller-controlled URL or path",
+   "severity": "high",
+   "class": "web-protocol-and-auth",
+   "why": "A caller points the server at file://, an internal host or another API path and the server fetches it with its own network position and tokens.",
+   "seen_in": [
+    "OWASP-top-10-LLM-assessment",
+    "SAAF-Project",
+    "saaf-portal"
+   ],
+   "module": "net_ssrf_caller_url.py"
+  },
+  {
+   "id": "TW-OUT1",
+   "title": "Data written into HTML without escaping",
+   "severity": "medium",
+   "class": "client-side",
+   "why": "A PR title, file name, model answer or uploaded document that contains <script> runs in the reader's browser and can steal tokens kept there.",
+   "seen_in": [
+    "Audit-criteria",
+    "Track-1---Planning-en-Orientatie",
+    "Track-2---IAM-final",
+    "SAAF-Project",
+    "Finding-analysis"
+   ],
+   "module": "out_unescaped_html.py"
+  },
+  {
+   "id": "TW-OUT2",
+   "title": "CSV/Excel export without formula neutralisation",
+   "severity": "low",
+   "class": "client-side",
+   "why": "A ticket, vendor or user field starting with = runs as a formula when the auditor opens the export in Excel (data exfiltration via HYPERLINK/WEBSERVICE).",
+   "seen_in": [
+    "CUEC_Crosscheck",
+    "Track-2---IAM-final",
+    "joiners-movers-leavers-agent"
+   ],
+   "module": "out_csv_formula.py"
+  },
+  {
+   "id": "TW-SEC1",
+   "title": "Credential committed to the repository (tree or git history)",
+   "severity": "critical",
+   "class": "supply-chain-and-release",
+   "why": "Anyone who can read or clone the repo can use a committed key; deleting the file does not remove it from history.",
+   "seen_in": [
+    "Team-HighTable",
+    "ExecGRC"
+   ],
+   "module": "sec_secrets.py"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "repo-atlas-amalgam",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Repo Atlas — merged build: the Vite single-file stack with the template build's provenance discipline. Ten repositories, no database, no server.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "node scripts/serve-dist.mjs",
+    "scan": "node scripts/scan.mjs",
+    "validate": "node scripts/validate-atlas.mjs",
+    "restamp": "node scripts/restamp-atlas.mjs",
+    "render-check": "node scripts/render-check.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scanner/test/analyze.test.mjs",
+    "check": "npm run typecheck && npm run test && npm run validate && npm run render-check && npm run build"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "clsx": "2.1.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}
