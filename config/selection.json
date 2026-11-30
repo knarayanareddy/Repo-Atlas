@@ -1,12 +1,102 @@
 [
-  { "name": "sdlc-framework", "bucket": "methodology / prompt framework", "reason": "Written before scanning, from GitHub metadata only: a ~1 MB JavaScript repo described as an 'Autonomous SDLC Prompt & Verification Framework'. Tests how the template treats a process- and docs-heavy repo where the 'workflow' is a method, not a runtime. Already seen by the scanner once." },
-  { "name": "toolscour", "bucket": "large web application", "reason": "Written before scanning, from GitHub metadata only: the largest repo in the set (~147 MB, JavaScript), described as an interactive 3D explorer over 11,000+ AI tools. Tests the sampling caps and whether a data-heavy front end stays legible. New to the scanner." },
-  { "name": "AI-Daily", "bucket": "content / briefing site", "reason": "Written before scanning, from GitHub metadata only: a ~14 MB JavaScript project described as a curated daily AI briefing. Likely a generated or scheduled-content pipeline, so a candidate for CI-driven flows. New to the scanner." },
-  { "name": "AI-Arsenal", "bucket": "machine-readable knowledge base", "reason": "Written before scanning, from GitHub metadata only: ~23 MB JavaScript described as a machine-readable, community-maintained encyclopedia. Tests data-file stores and schema/validation tooling rather than a user interface. New to the scanner." },
-  { "name": "Aeroscribe", "bucket": "multi-agent research system (TypeScript)", "reason": "Written before scanning, from GitHub metadata only: ~10 MB TypeScript described as an 'autonomous Aerospace research laboratory'. The README claim is large; a good test of separating claims from evidence. New to the scanner." },
-  { "name": "openagent", "bucket": "tiny HTML-only project", "reason": "Written before scanning, from GitHub metadata only: ~0.5 MB, language reported as HTML, described as an 'AI agent harness you own'. Tests the template on a repo with almost no conventional source. New to the scanner." },
-  { "name": "Invitz", "bucket": "web application", "reason": "Written before scanning, from GitHub metadata only: small TypeScript web app (event link to community routing) with a user-facing flow and external services. The typical front-end product. Already seen by the scanner once." },
-  { "name": "Hive", "bucket": "web application with agents", "reason": "Written before scanning, from GitHub metadata only: small TypeScript project described as a room where humans and agents share space and 'who keeps it honest'. Tests multi-actor flows. New to the scanner." },
-  { "name": "edge-hybrid-agent", "bucket": "Android / Kotlin application", "reason": "Written before scanning, from GitHub metadata only: ~3.5 MB Kotlin Android agent with 'JEV routing', a learning ledger and MCP support. The only JVM/Android repo, so it exercises a non-JS import graph. New to the scanner." },
-  { "name": "cryogenic-systems", "bucket": "spec / design only", "reason": "Written before scanning, from GitHub metadata only: 14 KB, no detected language, described as a 'design-stage library' with phased specifications. Expected, but not assumed, to land in 'spec only'; must not be padded with nodes to look substantial." }
+  {
+    "name": "sdlc-framework",
+    "bucket": "methodology / prompt framework",
+    "reason": "Written before scanning, from GitHub metadata only: a ~1 MB JavaScript repo described as an 'Autonomous SDLC Prompt & Verification Framework'. Tests how the template treats a process- and docs-heavy repo where the 'workflow' is a method, not a runtime. Already seen by the scanner once."
+  },
+  {
+    "name": "toolscour",
+    "bucket": "large web application",
+    "reason": "Written before scanning, from GitHub metadata only: the largest repo in the set (~147 MB, JavaScript), described as an interactive 3D explorer over 11,000+ AI tools. Tests the sampling caps and whether a data-heavy front end stays legible. New to the scanner."
+  },
+  {
+    "name": "AI-Daily",
+    "bucket": "content / briefing site",
+    "reason": "Written before scanning, from GitHub metadata only: a ~14 MB JavaScript project described as a curated daily AI briefing. Likely a generated or scheduled-content pipeline, so a candidate for CI-driven flows. New to the scanner."
+  },
+  {
+    "name": "AI-Arsenal",
+    "bucket": "machine-readable knowledge base",
+    "reason": "Written before scanning, from GitHub metadata only: ~23 MB JavaScript described as a machine-readable, community-maintained encyclopedia. Tests data-file stores and schema/validation tooling rather than a user interface. New to the scanner."
+  },
+  {
+    "name": "Aeroscribe",
+    "bucket": "multi-agent research system (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~10 MB TypeScript described as an 'autonomous Aerospace research laboratory'. The README claim is large; a good test of separating claims from evidence. New to the scanner."
+  },
+  {
+    "name": "openagent",
+    "bucket": "tiny HTML-only project",
+    "reason": "Written before scanning, from GitHub metadata only: ~0.5 MB, language reported as HTML, described as an 'AI agent harness you own'. Tests the template on a repo with almost no conventional source. New to the scanner."
+  },
+  {
+    "name": "Invitz",
+    "bucket": "web application",
+    "reason": "Written before scanning, from GitHub metadata only: small TypeScript web app (event link to community routing) with a user-facing flow and external services. The typical front-end product. Already seen by the scanner once."
+  },
+  {
+    "name": "Hive",
+    "bucket": "web application with agents",
+    "reason": "Written before scanning, from GitHub metadata only: small TypeScript project described as a room where humans and agents share space and 'who keeps it honest'. Tests multi-actor flows. New to the scanner."
+  },
+  {
+    "name": "edge-hybrid-agent",
+    "bucket": "Android / Kotlin application",
+    "reason": "Written before scanning, from GitHub metadata only: ~3.5 MB Kotlin Android agent with 'JEV routing', a learning ledger and MCP support. The only JVM/Android repo, so it exercises a non-JS import graph. New to the scanner."
+  },
+  {
+    "name": "cryogenic-systems",
+    "bucket": "spec / design only",
+    "reason": "Written before scanning, from GitHub metadata only: 14 KB, no detected language, described as a 'design-stage library' with phased specifications. Expected, but not assumed, to land in 'spec only'; must not be padded with nodes to look substantial."
+  },
+  {
+    "name": "dreamswarm",
+    "bucket": "multi-agent orchestration (Rust)",
+    "reason": "Written before scanning, from GitHub metadata only: ~2.3 MB Rust, described as coordinating 'planners, researchers, builders, and critics across multi-repo mega-workspaces'. It carries 7 GitHub workflows, the most in the portfolio, plus a GitHub Pages homepage and a NOASSERTION licence. Expected pilot/beta; the real interest is how many TW-CI1/TW-CI2 findings seven pipelines produce, and whether a homepage is enough for deployed/in use. Rust is new to this scanner."
+  },
+  {
+    "name": "gitscour",
+    "bucket": "large data-driven web application (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~120 MB Python, 'searchable catalog of 50,000+ open-source repositories, filtered to 500+ stars'. Largest Python repository here, 2 workflows, GitHub Pages homepage. Tests whether a 50,000-row catalogue is committed data or fetched at runtime, and how the file-read budget holds up at that size."
+  },
+  {
+    "name": "curiolab",
+    "bucket": "web application (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~62 MB TypeScript, MIT-licensed, 1 workflow, GitHub Pages homepage, 'two-screen family science episodes'. The cleanest deployed/in use candidate in this batch: real licence, real CI and a live URL all present in metadata. Expected to reach deployed/in use on an observed URL, not on the README's word."
+  },
+  {
+    "name": "nexttime",
+    "bucket": "privacy-sensitive application (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~63 MB Python, MIT-licensed, 1 workflow, GitHub Pages homepage, 'consented conversation capture, 90-second targeted rehearsal'. Tests the security and client-side facets on a repository whose entire premise is consent: does the code carry the secrets and retention controls the description implies, or only claim them?"
+  },
+  {
+    "name": "forge",
+    "bucket": "large undocumented Rust project",
+    "reason": "Written before scanning, from GitHub metadata only: ~81 MB Rust, 2 workflows, no description and no licence at all. Deliberately included for the empty-metadata case: what does the template say when GitHub offers nothing but size and language? Second Rust repository, so the language coverage is not a single sample."
+  },
+  {
+    "name": "gridqueue-grid-connection",
+    "bucket": "domain application calling external AI services (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~74 MB Python, NOASSERTION licence, 1 workflow, no homepage, 'Energy Grid Interconnection Navigator & Flexibility Planner (Tavily discovery + Nemotron reasoning)'. Two third-party AI services are named in the description, so this tests external-service edges and the TW-KEY1/TW-LLM1 detectors: are those API keys server-side or in the browser?"
+  },
+  {
+    "name": "twitch-codex",
+    "bucket": "spec + implementation hybrid",
+    "reason": "Written before scanning, from GitHub metadata only: ~8 MB JavaScript, no workflows, 'TwitchCon Codex Hackathon multi-project specifications and production-grade implementations'. Included because the description claims 'production-grade'. Expected spec only or scaffold. If the scanner returns pilot/beta or higher, that is a bug in the stage rules, not a finding about the repository."
+  },
+  {
+    "name": "saaf-audit",
+    "bucket": "consolidated multi-project audit workspace (HTML)",
+    "reason": "Written before scanning, from GitHub metadata only: ~76 MB HTML, no workflows, 'Consolidated SAAF-Project repositories for security audit and compliance analysis'. Several projects folded into one tree, so this tests C4 container detection and whether the map separates them or flattens them. Unrelated to saaf-tripwire as a subject; only the criteria layer uses that repository."
+  },
+  {
+    "name": "DEADDROP-OS",
+    "bucket": "tiny Go project with real CI",
+    "reason": "Written before scanning, from GitHub metadata only: ~144 KB Go, 1 workflow, no licence, 'minimal, amnesic, Tor-forced live operating system'. The smallest repository in this batch that still has a pipeline, which is the best test of whether the pathway gets padded when almost nothing applies. Go is new to this scanner."
+  },
+  {
+    "name": "teachme",
+    "bucket": "documentation-only (no detected language)",
+    "reason": "Written before scanning, from GitHub metadata only: ~13 MB, no detected language, no description, no workflows. Expected spec only, with a documents map built from headings and markdown links. Tests that a sizeable tree with no source files still receives a stage without invented code nodes."
+  }
 ]
