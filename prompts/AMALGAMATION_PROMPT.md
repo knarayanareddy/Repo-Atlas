@@ -1,4 +1,4 @@
-# Task: synthesise three Repo Atlas builds into one reusable template, then run it on 10 repositories
+# Task: synthesise three Repo Atlas builds into one reusable template, then run it on 11 repositories
 
 You have access to one repository, `knarayanareddy/Repo-Atlas` (branch `main`), and this prompt.
 Everything below that describes the repository is verifiable there — check it rather than trusting
@@ -222,10 +222,10 @@ exactly, because it post-dates both prompts.
 
 One **amalgamation template**: a single codebase that, pointed at any GitHub repository, produces a
 legible, evidence-linked atlas — Build A's readability driven by Build B's rigour, with no
-hand-written per-repo data anywhere in it. Then prove it generalises by running it on ten
+hand-written per-repo data anywhere in it. Then prove it generalises by running it on eleven
 repositories and shipping the result as a static app.
 
-The template is the deliverable. The ten-repo atlas is the proof.
+The template is the deliverable. The eleven-repo atlas is the proof.
 
 ---
 
@@ -239,7 +239,7 @@ The template is the deliverable. The ten-repo atlas is the proof.
 3. **Keep the output contract** and pass it. Extend `atlas.schema.json` and bump it when you add
    fields; never weaken a check to make it pass.
 4. **Treat Build A's hand-authored files as hypotheses, not ground truth.** They encode real insight
-   about these ten repositories — flow shapes, node vocabulary, health concerns. Mine them for what
+   about these eleven repositories — flow shapes, node vocabulary, health concerns. Mine them for what
    to look for, then re-derive every fact from the repository. A claim you cannot reproduce from
    evidence does not go in the output.
 5. **Keep `NodeStatus`** (`built | partial | mock | planned | broken`) or an equivalent — it is the
@@ -292,7 +292,7 @@ technicality — report it as one. And branch protection is **not knowable** wit
 so the scanner must record it `unknown` with `source: github-metadata` rather than guessing. If your
 output claims anything about branch protection, that is a bug.
 
-Replace `config/selection.json` with these ten, each with a `bucket` and a `reason` written **before**
+Replace `config/selection.json` with these eleven, each with a `bucket` and a `reason` written **before**
 you scan, then:
 
 ```bash
@@ -477,13 +477,13 @@ Plus:
 - A token-less scan lists only the profile's own public repositories. Verified: the bundled cache
   holds 166 entries; an authenticated `gh api --paginate user/repos` returns 190, of which 167 are
   owned by `knarayanareddy`, 23 belong to organisations the account collaborates with, and **0 are
-  private**. All ten targets here are owned and public, so this does not affect Deliverable B.
+  private**. All eleven targets here are owned and public, so this does not affect Deliverable B.
 - `gh` works but the available token has **no `administration` scope**: `createRepository` returns
   `Resource not accessible by integration`. You cannot create a GitHub repository. Do not plan to.
 
 ## 14. Definition of done
 
-One template, committed, that another agent could point at an eleventh repository and get a correct
-atlas from; the ten-repo atlas built from it and passing every check above; and a short report
+One template, committed, that another agent could point at a twelfth repository and get a correct
+atlas from; the eleven-repo atlas built from it and passing every check above; and a short report
 stating what the scan could and could not establish — including every repository where the honest
 answer is "unknown".
