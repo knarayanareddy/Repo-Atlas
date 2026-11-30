@@ -98,5 +98,55 @@
     "name": "teachme",
     "bucket": "documentation-only (no detected language)",
     "reason": "Written before scanning, from GitHub metadata only: ~13 MB, no detected language, no description, no workflows. Expected spec only, with a documents map built from headings and markdown links. Tests that a sizeable tree with no source files still receives a stage without invented code nodes."
+  },
+  {
+    "name": "roomsmith",
+    "bucket": "web application with full delivery chain (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~56 MB TypeScript, MIT-licensed, GitHub Pages homepage, and two workflows (ci.yml, pages.yml). The most complete delivery chain in this batch - licence, CI and deployment all present in metadata - so it is the reference case against which the others are read. Expected pilot/beta or deployed/in use on an observed URL."
+  },
+  {
+    "name": "Memograph",
+    "bucket": "library with release automation (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~3.9 MB Python, MIT-licensed, three workflows (ci.yml, docs.yml, release.yml), no homepage. The only repository in the portfolio with release automation, which makes it the test for release/publish detection and for TW-DEP1 unpinned dependencies in a publish path. Small enough that the pathway should be short if the code is clean."
+  },
+  {
+    "name": "reflex-physical-ai",
+    "bucket": "safety-framed application (Python, Apache-2.0)",
+    "reason": "Written before scanning, from GitHub metadata only: ~24 MB Python, Apache-2.0 - the first Apache-2.0 repository in any batch - two workflows (ci.yml, deploy-pages.yml), no homepage, described as 'Edge Deterministic Safety Envelope & Cloud Control'. Tests the licence facet on a licence the earlier batches never saw, and whether a safety-critical description is treated as a claim rather than evidence."
+  },
+  {
+    "name": "accesshold",
+    "bucket": "web application with a compose-based CI (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~38 MB TypeScript, MIT-licensed, GitHub Pages homepage, workflows compose-smoke.yml and pages.yml. Included because compose-smoke.yml is a CI job that runs containers: the clearest available case of a check this scanner must recommend and never execute. Expected to appear as a test/command criterion reported not run."
+  },
+  {
+    "name": "vouwfiets",
+    "bucket": "web application deployed outside GitHub Pages (JavaScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~48 MB JavaScript, no licence, one workflow (deploy.yml), homepage https://vouwfiets.vercel.app. Every earlier deployed candidate used GitHub Pages; this one is a Vercel URL, which tests whether the live-URL evidence path generalises beyond Pages. No licence at all despite being a sizeable app."
+  },
+  {
+    "name": "F1Elastichopsworkshack",
+    "bucket": "web application on a custom domain (JavaScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~19 MB JavaScript, no licence, no workflows, homepage on a custom domain (f1hackdemo.kiranreddy...). The second non-Pages deployment and the only custom domain: a live URL that is not derivable from the repository name. Expected deployed/in use only if the URL is observed, not inferred."
+  },
+  {
+    "name": "redflag-eu-compliance",
+    "bucket": "compliance gate (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~9.4 MB Python, NOASSERTION licence, two workflows (ci.yml, deploy-pages.yml), no homepage, 'EU Product-Safety Pre-Flight Compliance Gate'. Deliberately awkward: the subject is itself a gate, and TW-GATE1 (fail-open gate) is one of the four tripwire rules this scanner records as not-ported. Expected result is that the criteria layer cannot judge it properly, and REPORT.md should say so rather than pretend otherwise."
+  },
+  {
+    "name": "MAARS",
+    "bucket": "tiny Rust project with CI",
+    "reason": "Written before scanning, from GitHub metadata only: ~358 KB Rust, one workflow, no licence, no homepage, 'Multi-Agent Adversarial Refinement System'. Third Rust repository and the smallest one, so Rust coverage no longer rests on two large samples. Last pushed 2026-06-29, which also tests how staleness is reported."
+  },
+  {
+    "name": "DIGITAL-WILL",
+    "bucket": "tiny Go project with no CI at all",
+    "reason": "Written before scanning, from GitHub metadata only: ~118 KB Go, no workflows, no licence, no homepage, 'self-hosted, locally-run, cryptographic'. The counterpart to DEADDROP-OS: same language, same scale, no pipeline. Between them they show whether the pathway differs when CI is absent rather than merely unexamined."
+  },
+  {
+    "name": "CHRONOMAP",
+    "bucket": "documentation-only, smallest in the portfolio (no detected language)",
+    "reason": "Written before scanning, from GitHub metadata only: ~97 KB, no detected language, no workflows, no licence, 'local-first, passively self-building knowledge'. The smallest repository in any batch. Expected spec only with a documents map. Included as the floor: if the template invents structure here, it will invent it everywhere."
   }
 ]
