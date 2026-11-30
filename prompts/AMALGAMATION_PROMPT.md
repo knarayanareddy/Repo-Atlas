@@ -1,4 +1,4 @@
-# Task: synthesise three Repo Atlas builds into one reusable template, then run it on 11 repositories
+# Task: synthesise three Repo Atlas builds into one reusable template, then judge ten repositories against a criteria layer
 
 You have access to one repository, `knarayanareddy/Repo-Atlas` (branch `main`), and this prompt.
 Everything below that describes the repository is verifiable there — check it rather than trusting
@@ -180,7 +180,7 @@ exactly, because it post-dates both prompts.
 - Zero test files. No commit pinning.
 - **It computes the score Prompt B forbids.** `overallPct()` in `src/lib/readiness.ts` averages the
   non-null dimension scores and divides by `n × 4` to emit a percentage, surfaced in Portfolio,
-  Ecosystem, QuickScan and RepoPage. See the decision point in §10.
+  Ecosystem, QuickScan and RepoPage. See the decision point in §11.
 
 ### 3.2 Build B, the dashboard (from Prompt B)
 
@@ -222,10 +222,10 @@ exactly, because it post-dates both prompts.
 
 One **amalgamation template**: a single codebase that, pointed at any GitHub repository, produces a
 legible, evidence-linked atlas — Build A's readability driven by Build B's rigour, with no
-hand-written per-repo data anywhere in it. Then prove it generalises by running it on eleven
+hand-written per-repo data anywhere in it. Then prove it generalises by running it on ten
 repositories and shipping the result as a static app.
 
-The template is the deliverable. The eleven-repo atlas is the proof.
+The template is the deliverable. The ten-repo atlas is the proof.
 
 ---
 
@@ -239,7 +239,7 @@ The template is the deliverable. The eleven-repo atlas is the proof.
 3. **Keep the output contract** and pass it. Extend `atlas.schema.json` and bump it when you add
    fields; never weaken a check to make it pass.
 4. **Treat Build A's hand-authored files as hypotheses, not ground truth.** They encode real insight
-   about these eleven repositories — flow shapes, node vocabulary, health concerns. Mine them for what
+   about these ten repositories — flow shapes, node vocabulary, health concerns. Mine them for what
    to look for, then re-derive every fact from the repository. A claim you cannot reproduce from
    evidence does not go in the output.
 5. **Keep `NodeStatus`** (`built | partial | mock | planned | broken`) or an equivalent — it is the
@@ -248,14 +248,12 @@ The template is the deliverable. The eleven-repo atlas is the proof.
 
 ---
 
-## 6. Deliverable B — run it on these eleven repositories
+## 6. Deliverable B — run it on these ten repositories
 
-The ten the visualizer covered, plus `saaf-tripwire`, added at the owner's request as the pilot for
-Deliverable C. All eleven verified to exist, public, non-fork, under `knarayanareddy`:
+The ten the visualizer covered. All ten verified to exist, public, non-fork, under `knarayanareddy`:
 
 | Repository | Language | Last push |
 | --- | --- | --- |
-| `saaf-tripwire` | Python | 2026-11-17 |
 | `sdlc-framework` | JavaScript | 2026-11-28 |
 | `toolscour` | JavaScript | 2026-11-28 |
 | `AI-Daily` | JavaScript | 2026-11-28 |
@@ -267,38 +265,16 @@ Deliverable C. All eleven verified to exist, public, non-fork, under `knarayanar
 | `edge-hybrid-agent` | Kotlin | 2026-11-16 |
 | `cryogenic-systems` | none detected | 2026-11-03 |
 
-Only `sdlc-framework` and `Invitz` have ever been through the scanner. The other nine are new to
+Only `sdlc-framework` and `Invitz` have ever been through the scanner. The other eight are new to
 it — which is the point. A template that only works on the two it has already seen is not a template.
 
-### 6.1 `saaf-tripwire` — the pilot, and what is already known about it
-
-Verified by API before this brief was written, so you can check the scanner against ground truth:
-
-- Public, non-fork, Python, 964 KB, default branch `main`, last push 2026-11-17.
-- A GitHub Action **and** a Python package: `action.yml` (inputs include `fail-on`, `history`,
-  `baseline`, `upload-sarif`, `audit-dependencies`) plus `pyproject.toml` with
-  `build-backend = "setuptools.build_meta"`, `requires-python = ">=3.11"`, version dynamic from
-  `tripwire.__version__`, and a `[tool.pytest.ini_options]` block.
-- `tests/` holds real tests: `test_cli.py`, `test_criteria.py`, `test_fence.py`,
-  `test_config_trust.py`, `test_self_hardening.py`, plus `fixtures/`.
-- CI: two workflows, `self-scan.yml` and `tripwire.yml`.
-- **Absent:** `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`,
-  `.github/dependabot.yml`, `.github/CODEOWNERS`, a PR template. **0 releases, 0 tags.**
-- 6 closed PRs, all merged.
-- `GET /branches/main/protection` returns **403 `Resource not accessible by integration`**.
-
-Two things follow. A security scanner with no `LICENSE` and no `SECURITY.md` is a real finding, not a
-technicality — report it as one. And branch protection is **not knowable** with the available token,
-so the scanner must record it `unknown` with `source: github-metadata` rather than guessing. If your
-output claims anything about branch protection, that is a bug.
-
-Replace `config/selection.json` with these eleven, each with a `bucket` and a `reason` written **before**
+Replace `config/selection.json` with these ten, each with a `bucket` and a `reason` written **before**
 you scan, then:
 
 ```bash
 cd packages/repo-atlas-combined
 npm install
-node scripts/scan.mjs --only saaf-tripwire,sdlc-framework,toolscour,AI-Daily,AI-Arsenal,Aeroscribe,openagent,Invitz,Hive,edge-hybrid-agent,cryogenic-systems --out src/data/atlas.json
+node scripts/scan.mjs --only sdlc-framework,toolscour,AI-Daily,AI-Arsenal,Aeroscribe,openagent,Invitz,Hive,edge-hybrid-agent,cryogenic-systems --out src/data/atlas.json
 node scripts/validate-atlas.mjs
 node --test scanner/test/analyze.test.mjs
 node scripts/smoke-ui.mjs
@@ -311,52 +287,130 @@ land in `spec only`. That is a correct result. Do not pad it with nodes to look 
 
 ---
 
-## 7. Deliverable C — a production-readiness work order an agent can execute
+## 7. The criteria layer — instruments applied to the repositories being judged
 
-This is the new requirement, and it changes what "readiness" means here. The existing builds answer
-*"how ready is this repo?"* The work order must answer *"what exactly do I do next, and how do I
-prove it worked?"* — written so a coding agent can pick up one item and close it without asking
-anyone a question.
+`saaf-tripwire` is **not one of the ten subjects**. It is an instrument: a purpose-built static
+detector for bugs and blockers, and the owner wants it — plus equivalents for the facets it does not
+cover — used to *judge* the repositories under analysis and to generate each one's pathway to a full
+production build.
 
-Emit one work order per repository, derived from the same evidence as everything else. Each item:
+### 7.1 `saaf-tripwire` itself
 
-| Field | Requirement |
-| --- | --- |
-| `id` | Stable, e.g. `saaf-tripwire/security-policy-1` |
-| `dimension` | One of the six readiness dimensions |
-| `method` | Which methodology requires it, with a source the reader can check |
-| `finding` | What is missing or weak, as `observed` or `tree-absence` — never `inferred` |
-| `evidence` | File paths, or an explicit statement that the file was looked for and not found |
-| `why` | One sentence of consequence, not a lecture |
-| `change` | The concrete edit: path plus what to add. Specific enough to act on without re-reading the repo |
-| `verify` | A command or observable outcome that proves the item closed |
-| `effort` | `trivial` / `small` / `medium` / `large` |
-| `blocking` | Whether it blocks moving up a stage rung, and which rung |
+Verified by reading its source, not its marketing. It ships **16 rules across 6 classes**, each with
+a severity, a one-line `why`, and a `seen_in` list naming real repositories where the pattern was
+found — so every rule is grounded in an observed defect, not a theory.
 
-Rules for the work order:
+| ID | Severity | Class | Title |
+| --- | --- | --- | --- |
+| `TW-LLM1` | high | ai-and-llm | Untrusted content reaches an LLM prompt without a fence |
+| `TW-LLM2` | high | ai-and-llm | LLM verdict accepted without validation or quote check |
+| `TW-KEY1` | high | client-side | Server secret reaches the browser |
+| `TW-OUT1` | medium | client-side | Data written into HTML without escaping |
+| `TW-OUT2` | low | client-side | CSV/Excel export without formula neutralisation |
+| `TW-FS1` | medium | data-isolation | Tree walk follows symlinks / upload filename path traversal |
+| `TW-GATE1` | high | resource-exhaustion | Fail-open gate: failure only logged, or unknown input defaults open |
+| `TW-CI1` | low | supply-chain-and-release | Third-party GitHub Action not pinned to a full commit SHA |
+| `TW-CI2` | high | supply-chain-and-release | Workflow injection or over-broad token scope |
+| `TW-CI3` | low | supply-chain-and-release | CI guard replaceable by a same-named module in the scanned repo |
+| `TW-DEP1` | medium | supply-chain-and-release | Unpinned dependencies in a network-facing app or CI install |
+| `TW-SEC1` | critical | supply-chain-and-release | Credential committed to the repository (tree or git history) |
+| `TW-NET1` | medium | web-protocol-and-auth | Server listens on all interfaces with no authentication |
+| `TW-NET2` | medium | web-protocol-and-auth | CORS allows any origin |
+| `TW-NET4` | medium | web-protocol-and-auth | Unauthenticated route deletes data or spends the LLM key |
+| `TW-NET5` | high | web-protocol-and-auth | Server fetches a caller-controlled URL or path |
 
-- **Order by blocking-ness, then effort.** An agent should be able to work top-down.
-- **Every item must be independently verifiable.** If you cannot write the `verify` field, the item
-  is an opinion — delete it.
-- **No item may be satisfied by writing documentation about a problem.** Adding a `SECURITY.md`
-  closes "no security policy". Adding a `SECURITY.md` that says "we should think about security"
-  does not.
-- **Never invent a requirement to pad the list.** A repo with three real gaps gets three items.
-- **State what you cannot know.** Branch protection, deploy targets, incident history and real usage
-  are not in a repository. They belong in a `cannot-determine` list with the reason, not in the work
-  order.
-- The work order is data in the atlas, schema-validated like everything else. Extend
-  `atlas.schema.json`; do not bolt on a side file.
+Three things about it matter more than the rules:
 
-`saaf-tripwire` is the pilot. From the facts in §6.1 alone, a correct work order must contain at
-least: add a `LICENSE`; add a `SECURITY.md`; add `dependabot.yml`; add a `CHANGELOG.md` and cut a
-first tagged release. If yours does not, your detectors are missing obvious things.
+1. **Its criteria manifest is the right shape for a gate.** `.tripwire/criteria.yml` lists
+   `{id, title, check}` where `check` is exactly one of `rule` (run one detector), `test` (run one
+   pytest node) or `command` (run a command, exit 0 = pass). That is a machine-consumable pass/fail
+   contract — adopt this format rather than inventing another.
+2. **Its verdict is deterministic.** The JSON it emits is
+   `{tool, version, agent, commit, criteria[], summary{total,pass,fail,error}, verdict}` with **no
+   timestamp**, so the same commit and manifest produce byte-identical output. Exit codes are 0 all
+   pass, 1 any fail, 2 guard error. Match this exactly.
+3. **Its trust model is compatible with this project's read-only rule — but only for `rule` checks.**
+   Its own documentation states that `rule` checks *only read the tree*, while `test` and `command`
+   checks execute code from the scanned tree and are refused unless the caller opts in
+   (`--allow-exec` / `criteria-exec: true`). So: **use `rule` checks freely; never enable exec.**
+   A pathway item may *recommend* a `test` or `command` check for the repository's own CI, but this
+   scanner must not run it.
+
+### 7.2 The other facets
+
+`saaf-tripwire` covers security, supply chain, client-side output, web protocol/auth, data isolation,
+resource exhaustion and LLM safety. It does not cover UI quality, UX, accessibility, performance,
+API design or language idiom. These instruments do. Each was checked for existence and a
+machine-readable rule source; counts are what was actually counted.
+
+| Facet | Instrument | Rule source | Statically applicable? |
+| --- | --- | --- | --- |
+| **Accessibility** | axe-core | `dequelabs/axe-core` — `doc/rule-descriptions.md` documents **105 rules**; `lib/rules/` holds the implementations | **No** — needs a rendered page. Becomes a pathway item with the command to run it. |
+| **Accessibility (standard)** | WCAG | `w3c/wcag` — `guidelines/`, including `act-mapping.json` | Standard, not a scanner. Cite the criterion a pathway item maps to. |
+| **UI code quality** | eslint-plugin-jsx-a11y | `jsx-eslint/eslint-plugin-jsx-a11y` — `src/rules/`, **39 rules** | **Yes** — lint runs on source without executing it. |
+| **Performance / UI / SEO / best practices** | Lighthouse | `GoogleChrome/lighthouse` — `core/audits/` (42 top-level audits plus `accessibility/`, `byte-efficiency/` and other subdirectories) | **No** — needs a running page and a browser. Pathway item only. |
+| **Python idiom and correctness** | Ruff | `astral-sh/ruff` — `crates/ruff_linter/src/rules/`, **60 rule-category directories** | **Yes** — static. Relevant to any Python subject. |
+| **Kotlin idiom** | detekt | `detekt/detekt` — **14 `detekt-rules-*` modules** | **Yes** — static. Relevant to `edge-hybrid-agent`. |
+| **API design** | Spectral | `stoplightio/spectral` — `packages/` monorepo, 11 packages | **Yes** for OpenAPI documents; n/a for repos without one. |
+| **Security patterns, multi-language** | Semgrep rules | `semgrep/semgrep-rules` — `python/` alone has **23 category directories** | **Yes** — static. Overlaps `saaf-tripwire`; prefer tripwire where both apply, since its rules carry provenance. |
+| **UI / UX / DX review (human)** | Front-End-Checklist | `thedaviddias/Front-End-Checklist` | A checklist, not a scanner. Use it to word UI and UX pathway items. |
+| **Project hygiene** | OpenSSF Baseline | see §9 — **64 controls**, each demanding a justification link or an explicit N/A | **Yes** — and it is the best fit for the work-order format. |
+
+**The rule that keeps this honest:** an instrument that needs a running application — Lighthouse,
+axe-core — cannot be evaluated by a static scanner. Never report a result you did not obtain. Such
+an item goes in the pathway as *"run X and fix what it reports"*, with the command, and its status
+stays `unknown` until someone runs it. A fabricated Lighthouse score is worse than no score.
 
 ---
 
-## 8. Additional methodologies — researched, with what was and was not reachable
+## 8. Deliverable C — a pathway to production, in a machine-consumable gate format
 
-The five methods the builds already borrow are assessed in §9. These are the ones worth adding,
+One pathway per repository, derived from the same evidence as everything else, expressed in
+`saaf-tripwire`'s manifest and verdict shape so the owner's existing gate can consume it without
+translation.
+
+Each item:
+
+| Field | Requirement |
+| --- | --- |
+| `id` | Stable, e.g. `Invitz/a11y-form-labels` |
+| `facet` | One of: security, supply-chain, client-side, web-protocol, data-isolation, resource-exhaustion, ai-and-llm, ui, ux, accessibility, performance, api-design, language-idiom, project-hygiene, documentation, delivery |
+| `instrument` | The rule or checklist item that produced it — `TW-NET5`, `axe:label`, `OSPS osps_ac_03_01`, `lighthouse:unused-javascript`, or `checklist:Front-End-Checklist#…` |
+| `check` | `{rule: …}` / `{test: …}` / `{command: …}` — tripwire's three check kinds, exactly |
+| `finding` | What is wrong or missing, as `observed` or `tree-absence` — never `inferred` |
+| `evidence` | File paths and line ranges, or an explicit statement that the file was looked for and not found |
+| `why` | One sentence of consequence |
+| `change` | The concrete edit: path plus what to add or alter |
+| `verify` | A command or observable outcome proving the item closed |
+| `effort` | `trivial` / `small` / `medium` / `large` |
+| `blocking` | The stage rung it blocks, or `null` |
+
+Rules:
+
+- **Order by blocking-ness, then effort.** An agent works top-down and stops when the pathway is
+  empty.
+- **No item without a `verify` field.** If you cannot say how to prove it closed, it is an opinion —
+  delete it.
+- **No item closed by writing documentation about a problem.** Adding `SECURITY.md` closes "no
+  security policy". Adding one that says "we should think about security" does not.
+- **Runtime instruments produce pathway items, not results.** See §7.2.
+- **Never pad.** A repository with three real gaps gets three items.
+- **What cannot be known goes in a separate `cannot-determine` list** with the reason: branch
+  protection, deploy targets, incident history, real usage, and anything needing a running app.
+- Emit, per repository, a `.tripwire/criteria.yml`-shaped manifest and a verdict object matching
+  tripwire's: `{tool, version, agent, commit, criteria[], summary{total,pass,fail,error}, verdict}`,
+  **no timestamp**, exit codes 0/1/2.
+- All of it is data in the atlas, schema-validated like everything else. Extend `atlas.schema.json`;
+  do not bolt on side files.
+
+The pathway is the answer to the owner's actual question: not *"how ready is this repo?"* but *"what
+do I do, in what order, to get it to production, and how do I prove each step worked?"*
+
+---
+
+## 9. Additional methodologies — researched, with what was and was not reachable
+
+The five methods the builds already borrow are assessed in §10. These are the ones worth adding,
 each checked against a source rather than remembered. Reachability matters: this sandbox reaches
 `github.com` and `api.github.com` and nothing else, so `c4model.com`, `nasa.gov`, `sre.google`,
 `securityscorecards.dev` and `dora.dev` all return `000`. Where a source could not be fetched, that
@@ -374,7 +428,7 @@ is stated — do not present un-fetched material as verified.
 | **C4 model** | `c4model.com` | **No — 000** | Already borrowed as zoom levels. No official spec repository was found either. Keep the idea, label the source. |
 | **NASA TRL** | `nasa.gov` | **No — 000** | Already borrowed as the stage ladder. Same labelling rule. |
 
-**Correction to an earlier claim in this brief.** §13 said lead time is not derivable. That is wrong,
+**Correction to an earlier claim in this brief.** §14 said lead time is not derivable. That is wrong,
 and it was verified wrong: `GET /repos/{owner}/{repo}/pulls?state=closed` returns `created_at` and
 `merged_at`, so PR lead time **is** computable — `saaf-tripwire` shows six merged PRs with both
 timestamps. So: delivery cadence from commit history, **lead time from PR timestamps**, change-failure
@@ -383,7 +437,7 @@ genuinely unavailable because nothing in a repository records incidents.
 
 ---
 
-## 9. The borrowed methods — expand or leave alone?
+## 10. The borrowed methods — expand or leave alone?
 
 The owner asked whether the visualisations should be expanded to cover all five borrowed methods, or
 whether the current approach is already better. Assessed one by one:
@@ -391,10 +445,10 @@ whether the current approach is already better. Assessed one by one:
 | Method | Status now | Verdict |
 | --- | --- | --- |
 | **Floorplan** | All six ideas implemented: plain-English parts, zoomable layers, guided flows, health check with paste-ready fixes, recent work, dashed planned cards | **Leave alone.** Nothing to add conceptually. The gap is presentational — port `FlowMap` and `NodePanel`, which is Deliverable A. |
-| **C4 model** | Implicit. The UI zooms portfolio → repo → band → file, but `Repo.c4` is schema-only and unpopulated | **Expand — this is the one real win.** `saaf-tripwire` alone is a GitHub Action, a Python package, a skill and a demo; four surfaces a flat band map cannot separate. Populate `Repo.c4` with four explicit levels (context, container, component, code) and let the map descend. |
+| **C4 model** | Implicit. The UI zooms portfolio → repo → band → file, but `Repo.c4` is schema-only and unpopulated | **Expand — this is the one real win.** A repository that is simultaneously a GitHub Action, an installable package, a skill and a demo has four surfaces a flat band map cannot separate. Populate `Repo.c4` with four explicit levels (context, container, component, code) and let the map descend. |
 | **NASA TRL** | Seven rungs with entry criteria in code | **Leave alone — and do not simplify.** The borrowed description says "simplified to five stages"; the seven-rung ladder is strictly better because it can say `archived` and `unknown`. Five rungs cannot express "we do not know". |
 | **Google SRE PRR** | Six dimensions, 45 distinct checks, no score | **Refine, do not expand.** Keep refusing the score. What is missing is the *gate*: each dimension should say what specifically blocks it, which is what Deliverable C's `blocking` field provides. A gate you can act on beats a number you can argue with. |
-| **OpenSSF Scorecard & DORA** | ~7 of 20 checks as equivalents; 1 of 4 DORA metrics | **Expand modestly.** Add the three cheap file-observable checks (Binary-Artifacts, Dangerous-Workflow, SBOM), add PR lead time, and add the OpenSSF Baseline controls from §8 — that last one adds more actionable coverage than the other three combined. |
+| **OpenSSF Scorecard & DORA** | ~7 of 20 checks as equivalents; 1 of 4 DORA metrics | **Expand modestly.** Add the three cheap file-observable checks (Binary-Artifacts, Dangerous-Workflow, SBOM), add PR lead time, and add the OpenSSF Baseline controls from §9 — that last one adds more actionable coverage than the other three combined. |
 
 The expansion worth doing is therefore not more map chrome. It is: C4 depth, the gate-per-dimension,
 the OpenSSF Baseline controls, and the work order. Those four change what a reader can *do* with the
@@ -402,7 +456,7 @@ atlas.
 
 ---
 
-## 10. Decision points — resolve these explicitly, in writing, before you build
+## 11. Decision points — resolve these explicitly, in writing, before you build
 
 These are real conflicts between the two prompts. Do not resolve them silently.
 
@@ -421,7 +475,7 @@ These are real conflicts between the two prompts. Do not resolve them silently.
 
 ---
 
-## 11. Rules that are not negotiable
+## 12. Rules that are not negotiable
 
 - **Read-only.** Never run, install, build or modify an analysed repository. Never push to one.
 - **Deterministic analysis.** No LLM call in the scan path, no paid API key. An LLM may write prose
@@ -442,7 +496,7 @@ These are real conflicts between the two prompts. Do not resolve them silently.
 
 ---
 
-## 12. Acceptance checks
+## 13. Acceptance checks
 
 Report the real numbers. "Checks pass" is not a result.
 
@@ -456,15 +510,18 @@ npm run build
 
 Plus:
 
-- Output contains **11 repositories** and **zero hand-authored data files** (`grep` for them).
-- Every repository has a work order; every item has a non-empty `verify` field.
-- `saaf-tripwire`'s work order contains the five items §7 says it must.
+- Output contains **10 repositories** and **zero hand-authored data files** (`grep` for them).
+- Every repository has a pathway; every item has a non-empty `verify` field and a named `instrument`.
+- Each repository's pathway includes a `.tripwire/criteria.yml`-shaped manifest, and the verdict
+  object contains no timestamp — running the build twice on the same commit yields identical output.
+- No item reports a result from a runtime instrument (Lighthouse, axe-core). Those appear as
+  commands to run, with status `unknown`.
 - Every `inferred` edge states the rule that produced it.
 - `FlowMap` and `NodePanel` render the scanner's graph, not a parallel hand-written one.
 - Legible at 375 px width with no horizontal scroll.
-- The three §10 decisions are recorded with reasoning.
+- The three §11 decisions are recorded with reasoning.
 
-## 13. Traps already hit
+## 14. Traps already hit
 
 - `node --test scanner/test/` fails on Node 22 with `MODULE_NOT_FOUND`. Pass the **file** path.
 - `import Ajv from 'ajv'` throws on a Draft 2020-12 schema. Use `ajv/dist/2020.js`.
@@ -477,13 +534,13 @@ Plus:
 - A token-less scan lists only the profile's own public repositories. Verified: the bundled cache
   holds 166 entries; an authenticated `gh api --paginate user/repos` returns 190, of which 167 are
   owned by `knarayanareddy`, 23 belong to organisations the account collaborates with, and **0 are
-  private**. All eleven targets here are owned and public, so this does not affect Deliverable B.
+  private**. All ten targets here are owned and public, so this does not affect Deliverable B.
 - `gh` works but the available token has **no `administration` scope**: `createRepository` returns
   `Resource not accessible by integration`. You cannot create a GitHub repository. Do not plan to.
 
-## 14. Definition of done
+## 15. Definition of done
 
-One template, committed, that another agent could point at a twelfth repository and get a correct
+One template, committed, that another agent could point at an eleventh repository and get a correct
 atlas from; the eleven-repo atlas built from it and passing every check above; and a short report
 stating what the scan could and could not establish — including every repository where the honest
 answer is "unknown".
