@@ -7,3 +7,6 @@ dist/
 
 # Raw Drive downloads (regenerable; their extraction in .drive-review/ is tracked)
 google_drive/
+
+# Scratch used while reviewing the Drive builds (regenerable; not part of the deliverable)
+.review/

@@ -1,100 +1,124 @@
-# Agent Task Card — generate a Repo Atlas analysis
+# Agent Task Card — run the Repo Atlas template on any GitHub repository
 
-Copy this whole file to an agent, fill in **Target** below, and send it. The agent's output
-must validate against `atlas.schema.json`. Read `BLUEPRINT.md` first; it is the authority
-on every rule referenced here.
+Hand this file to an agent, fill in **Target**, and send it. The agent needs only this folder, `git`, Node 20+
+and network access to `github.com` / `api.github.com`. Output must validate against `blueprint/atlas.schema.json`
+(**schema v2**). `BLUEPRINT.md` is the authority on methodology; `DECISIONS.md` records three prompt conflicts and how
+they were resolved. Where this card and a build disagree, this card wins.
 
 ---
 
-**Target:** `OWNER` (profile) or `OWNER/REPO` (single repository)
-**Token available:** yes / no  ← if no, public repos only, and say so in the output
+**Target:** `OWNER` (profile) or `OWNER/REPO` (one repository)
 **Repos to analyse:** `N` (default 10)
+**Token available:** yes / no. A token is optional. If none, say so in the report: only public repositories are visible.
 
 ---
 
-## 1. Hard constraints
+## 0. What the template is
 
-Violating any of these makes the output wrong, not merely incomplete. See `BLUEPRINT.md §1`.
+One codebase, no hand-written per-repo data:
 
-1. Read-only. Never execute, install, modify, commit to or push an analysed repository.
-   Inspect with `git clone --filter=blob:none --no-checkout` into a temp dir, sparse-checkout
-   only the files you read, then delete it.
-2. No LLM in the analysis. Deterministic rules only; explanations are templated from
-   evidence.
-3. Every finding, node, edge, check and stage signal carries `kind`
-   (`observed|inferred|unknown`), `confidence` (`high|medium|low`), and — when `observed` —
-   either ≥1 `ref` or a `source` (`file|sampled-files|git-history|github-metadata|tree-absence`).
-4. Never invent a connection to complete a picture. No evidence ⇒ an entry in `unknowns[]`.
-5. "Not found in the files inspected" is not "absent". Say which.
-6. No aggregate score, no "production-ready" verdict. Six readiness dimensions of named
-   checks, and one stage value with its entry criteria shown.
-7. README claims go in `summary.claims` and never raise a stage or a check.
-8. Never write the token into the output, a log, or the browser bundle.
+```
+scripts/scan.mjs            discovery + selection + per-repo scan  ->  src/data/atlas.json
+scanner/lib/*.mjs           the engine (graph, stage, readiness, NodeStatus, C4, DORA, criteria + pathway)
+blueprint/atlas.schema.json the output contract (v2)
+scripts/validate-atlas.mjs  enforces the contract (schema + evidence + pathway rules)
+src/                        React UI: FlowMap + NodePanel render the scanner's graph; Pathway, C4, Ecosystem, Quick scan
+config/selection.json       the chosen repos, each with a `bucket` and a `reason` written BEFORE scanning
+```
+
+**If you want to write a per-repo data file, that is a scanner gap. Fix the scanner.** `src/data/` may contain
+only the generated `atlas.json`; the validator fails otherwise.
+
+## 1. Hard constraints (violating any makes the output wrong, not merely incomplete)
+
+1. **Read-only.** Never execute, install, build, modify, commit to or push an analysed repository. The scanner uses a
+   blob-less partial clone into a temp directory and deletes it.
+2. **Deterministic.** No LLM call and no paid key in the scan path. The same commit must give byte-identical `pathway`
+   and `c4` output. No timestamp anywhere inside `pathway` (the verdict object has `additionalProperties: false`).
+3. Every claim is `observed`, `inferred` or `unknown`, with a confidence, and (when observed) a `ref` or a `source`
+   (`file | sampled-files | git-history | github-metadata | tree-absence`). `tree-absence` means we looked and did not find it.
+4. **Never invent a connection** to make a map look complete. Every `inferred` edge states the rule that produced it.
+5. No aggregate score and no “production-ready” verdict. Stage is one of seven values with entry criteria in code:
+   `spec only, scaffold, prototype, pilot/beta, deployed/in use, archived, unknown`.
+6. **Never estimate a DORA metric you cannot observe.** Cadence from commit history; lead time from PR
+   `created_at -> merged_at`; change failure only as a labelled proxy (reverts and hotfix-worded commits); MTTR is
+   `unavailable`.
+7. **Never enable execution.** `rule` checks only read the tree. `test` / `command` checks may be *recommended* for a
+   repository's own CI but are never run: they appear in the verdict as `error` (“execution disabled”), exactly as
+   saaf-tripwire reports them without `--allow-exec`.
+8. **Runtime instruments produce commands, not results.** Lighthouse and axe-core need a running page. They appear as
+   pathway items with `status: "unknown"` and the command to run. A fabricated score is worse than none.
+9. Never write a token into output, a log, or the browser bundle. Never send repository contents to an external service.
+10. Record the commit SHA scanned and the scan timestamp (`scan.commit`, `scan.date`).
 
 ## 2. Steps
 
-1. **Discover.** `GET /users/{owner}/repos` (or `/user/repos` with a token). Record
-   `discovery.mode` (`api|cache|none`), `authenticated`, `total`, and every limitation in
-   `discovery.limitations[]`. If rate-limited, fall back to a cached list and say so.
-2. **Select.** Prefer owned over forks. Choose for a spread of project type and apparent
-   stage, not for stars or recency. Write one `selection.reason` per repo — a real reason,
-   not a restatement of the description. Record skipped/inaccessible repos in
-   `selection.failures[]`.
-3. **Inspect.** Per repo: HEAD commit sha + date + subject, recursive file tree, README,
-   manifests, CI workflows, deploy configs, docs, entry points, and a sample of ≤150 source
-   files. Record exactly what was read in `scan` (`treeFiles`, `sourceFiles`,
-   `sourceFilesRead`, `filesRead`, `history`).
-4. **Analyse** with the rules in `BLUEPRINT.md`:
-   - stage — the entry criteria in §2.3, verbatim;
-   - readiness — the six dimensions in §2.4;
-   - architecture graph — bands per §2.2, node kinds per §5;
-   - delivery graph — trigger → workflow → step → target;
-   - flows — entry/screen → handler → store/external;
-   - health — §6, each finding with a paste-ready `fix`;
-   - recent — §7, from the commit log;
-   - scorecard — §2.5, split `observed` from `unavailable` with a reason each.
-5. **Verify refs.** Every `Ref.path` must exist in the inspected tree. Report the result in
-   `evidenceCheck: { refs, invalid }`. **`invalid` must be 0.**
-6. **Emit** one `atlas.json` matching `atlas.schema.json`, with `Atlas.schema` set to the
-   schema version you targeted.
+1. **Select first.** Edit `config/selection.json`: `{ name, bucket, reason }` per repo. Write each `reason` from GitHub
+   metadata *before* scanning so selection cannot be reverse-engineered from results. Prefer owned over forks; spread
+   project types and apparent stages; do not rank by stars.
+2. **Scan.**
+   ```bash
+   npm install
+   node scripts/scan.mjs --only name1,name2,... --out src/data/atlas.json
+   ```
+   `--only` restricts *which* repos are scanned; reasons still come from `config/selection.json`. The scan can take
+   several minutes (lazy blob fetches). `--auto` picks a diverse set instead. `--offline` reuses `scanner/cache/repos.json`.
+3. **Validate.** `node scripts/validate-atlas.mjs` must report **0 invalid references** and every group `ok`.
+4. **Test.** `node --test scanner/test/analyze.test.mjs` (pass the *file*; on Node 22 a directory path fails with
+   `MODULE_NOT_FOUND`).
+5. **Render.** `node scripts/smoke-ui.mjs`, `npx tsc --noEmit`, `npm run build`.
+6. **Report.** Real numbers, not “checks pass”: repos analysed, stage distribution, evidence refs checked / invalid,
+   pathway items per repo, UI smoke-check count, test count, build size, every repo whose honest answer is “unknown”,
+   and every limitation (token, rate limits, unread files, history depth).
 
-## 3. Definition of done
+## 3. What the scanner derives for each repository
 
-All of these must pass; paste the output.
+| Field | Source of truth | Notes |
+| --- | --- | --- |
+| `architecture`, `delivery` | imports, routes, manifests, workflows | nodes have `layer` (swim-lane), `status` (evidence) and `build` (NodeStatus) |
+| `nodes[].build.state` | `scanner/lib/enrich.mjs::nodeStatuses` | `built / partial / mock / planned / broken / unknown`. `built` = source present, no unresolved relative import, no placeholder markers; **not** proof it runs. Services and data stores have no `build`. |
+| `c4` | `enrich.mjs::buildC4` | context, containers (runnable surfaces found from files), components (= map nodes), code. Never from the README. |
+| `dora` | `enrich.mjs::buildDora` + `scan.mjs::prLeadTime` | lead time is the only API-derived field |
+| `scorecard` | `enrich.mjs::buildScorecard` | all 20 OpenSSF Scorecard checks, each `file` / `api` / `unknowable` |
+| `pathway` | `scanner/lib/criteria.mjs::buildPathway` | manifest (`.tripwire/criteria.yml` shape), verdict (tripwire shape), ordered items, gates per readiness dimension, `cannotDetermine` |
 
-```bash
-node scripts/validate-atlas.mjs                 # 0 schema violations, evidenceCheck.invalid === 0
-node --test 'scanner/test/**/*.test.mjs'        # all pass
-node scripts/smoke-ui.mjs                       # every view, node and edge renders
-npx tsc --noEmit                                # clean
-npm run build                                   # single-file dist/index.html
-```
+### Pathway item contract
 
-Plus these assertions about the content itself:
+`id` (`repo/slug`), `facet`, `instrument`, `check` (exactly one of `rule` / `test` / `command`), `finding`
+(`observed` | `tree-absence`, never `inferred`), `evidence` (refs with line ranges, or an explicit `absent` statement of what
+was looked for), `why`, `change`, `verify`, `effort`, `blocking` (the stage rung it blocks, or `null`). Ordered by
+`blocking` rung, then effort, then id. **No `verify`, no item.** No item may be closed by writing documentation *about*
+a problem (adding `SECURITY.md` with a real contact closes “no security policy”; a SECURITY.md that says “we should think
+about security” does not, which is why its verify command greps for a contact). Never pad: three real gaps, three items.
 
-- every `inferred` edge has a non-empty `basis` stating the rule;
-- every `observed` finding has a ref or a `source`;
-- no node was added without evidence, and every gap appears in `unknowns[]`;
-- `stage.caveat` is present, and for `deployed/in use` it states that running state and real
-  usage were not verified;
-- the report states whether a token was used and which repos were therefore out of reach.
+## 4. Extending the template (do not weaken a check to make it pass)
 
-## 4. Anti-patterns that must be rejected in review
+- **A new detector**: add it to `criteria.mjs` (`addRule` + `ruleItem` for a tripwire rule id, or `push` for a hygiene
+  item with a `command` check). It must say what it looked for, include a unit test, and pass on a repo that does not
+  have the problem. Add its facet to `FACET_DIM` if new.
+- **A new field**: extend `atlas.schema.json`, bump `schema`, update `src/types.ts`, validate. Never add a side file.
+- **A runtime instrument** (Lighthouse, axe, Playwright): pathway item, `status: "unknown"`, command in `check` and
+  `verify`. The validator rejects an axe/Lighthouse item that is not an unknown-status command.
+- Build A's hand-authored files are **hypotheses**: mine them for what to look for, then re-derive every fact from the
+  repository. A claim you cannot reproduce from evidence does not go in the output.
 
-| Anti-pattern | Why it fails |
+## 5. Anti-patterns rejected in review
+
+| Anti-pattern | Why |
 | --- | --- |
-| An edge drawn because it "probably" exists | rule 4 |
-| `kind: "observed"` with `refs: []` and no `source` | rule 3 |
-| Stage raised because the README says "production-grade" | rule 7 |
-| A readiness percentage or a single readiness score | rule 6 |
-| "No tests" when only a sample was searched | rule 5 |
-| Hand-written repo data instead of scanner output | §3 of the blueprint |
-| `unknown` silently dropped to make a map look tidy | rule 4 |
-| A guess at lead time, MTTR or change failure rate | §2.5 — not observable |
+| An edge drawn because it “probably” exists | constraint 4 |
+| `observed` with `refs: []` and no `source` | constraint 3 |
+| A readiness percentage / `overallPct` | constraint 5 |
+| Stage raised because the README says “production-grade” | README claims go in `summary.claims` only |
+| “No tests” when only a sample was searched | say which files were read (`coverage.sourceFilesRead`) |
+| A Lighthouse or axe result without running it | constraint 8 |
+| `--allow-exec` / running a recommended `command` check | constraint 7 |
+| A guess at MTTR, or change-failure rate not labelled a proxy | constraint 6 |
+| Hand-written repo data instead of scanner output | `src/data` must hold only `atlas.json` |
+| Unknown silently dropped to tidy a map | add it to `unknowns[]` / `cannotDetermine` |
 
-## 5. If you cannot finish
+## 6. If you cannot finish
 
-Ship what is verifiable and record the gap where the UI will show it: the repo goes in
-`selection.failures[]` with the error, or the specific fact becomes an `unknowns[]` entry.
-**Never fill a gap with a plausible-looking value.** An honest gap is acceptable; a
-fabricated one is the only real failure.
+Ship what is verifiable and record the gap where the UI will show it: the repo goes in `selection.failures[]` with the
+error, or the specific fact becomes an `unknowns[]` / `cannotDetermine` entry. **Never fill a gap with a plausible-looking
+value.** An honest gap is acceptable; a fabricated one is the only real failure.

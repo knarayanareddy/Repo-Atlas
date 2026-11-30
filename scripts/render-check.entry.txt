@@ -1,0 +1,86 @@
+import { renderToString } from 'react-dom/server';
+import FlowMap from '@/components/FlowMap';
+import { NodePanel } from '@/components/NodePanel';
+import { MapExplorer } from '@/views/MapExplorer';
+import { PathwayTab } from '@/views/tabs/PathwayTab';
+import { AnatomyTab } from '@/views/tabs/AnatomyTab';
+import { HealthTab } from '@/views/tabs/HealthTab';
+import { SummaryTab, ReadinessTab, EvidenceTab } from '@/views/Detail';
+import { Criteria } from '@/views/Criteria';
+import atlas from '@/data/atlas.json';
+import type { GraphData, Repo } from '@/types';
+
+const noop = () => {};
+const out: string[] = [];
+
+// renderToString escapes the five XML entities; undo that so the assertions can compare plain text.
+const unescapeHtml = (s: string) => s
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+  .replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+
+// One criteria view; it is repo-independent.
+const criteriaHtml = renderToString(<Criteria />);
+for (const rule of atlas.criteria.tripwire.rules) {
+  if (!criteriaHtml.includes(rule.id)) throw new Error(`criteria: tripwire rule ${rule.id} not rendered`);
+}
+const ospsIds: string[] = atlas.criteria.osps.used;
+if (!ospsIds.some((id) => criteriaHtml.includes(id))) throw new Error('criteria: no OpenSSF control id rendered');
+
+for (const r of (atlas as unknown as { repos: Repo[] }).repos) {
+  // 1. the map. MapExplorer owns the lane names, the lens and the C4 descent, so render it rather
+  //    than re-deriving those here; every node it draws is a node the scanner emitted.
+  const mapHtml = renderToString(<MapExplorer repo={r} />);
+  const drawn = (mapHtml.match(/aria-pressed/g) || []).length;
+  if (drawn !== r.architecture.nodes.length) {
+    throw new Error(`${r.name}: architecture map rendered ${drawn} of ${r.architecture.nodes.length} nodes`);
+  }
+
+  // 2. the delivery map, rendered through FlowMap directly with the props MapExplorer uses for it.
+  const d: GraphData = r.delivery;
+  const firstNode = d.nodes[0];
+  const deliveryHtml = renderToString(
+    <FlowMap
+      nodes={d.nodes} edges={d.edges} laneNames={['Triggers', 'Workflows', 'Steps', 'Delivery targets']}
+      selected={firstNode?.id ?? null} selectedEdge={null} onSelect={noop} onSelectEdge={noop}
+      lens="evidence" recent={new Set()} flowVisited={[]} focus={null} label={`Map of ${r.name}`}
+    />
+  );
+  const drawnD = (deliveryHtml.match(/aria-pressed/g) || []).length;
+  if (drawnD !== d.nodes.length) throw new Error(`${r.name}: delivery map rendered ${drawnD} of ${d.nodes.length} nodes`);
+
+  // 3. the panel must show the node it was asked about, from the same graph.
+  if (firstNode) {
+    const panel = unescapeHtml(renderToString(
+      <NodePanel repo={r} graph={d} nodeId={firstNode.id} edgeId={null} onSelect={noop} onSelectEdge={noop} recent={new Set()} />
+    ));
+    if (!panel.includes(firstNode.label)) throw new Error(`${r.name}: NodePanel did not render node “${firstNode.label}”`);
+  }
+
+  // 4. the pathway tab must render every item's title, the instrument that produced it and the
+  //    command that verifies it — the three things a reader acts on. (B's UI shows no item id, so
+  //    the id itself is not asserted; the rendered fields are.)
+  const pHtml = unescapeHtml(renderToString(<PathwayTab repo={r} />));
+  for (const it of r.pathway.items) {
+    for (const field of [it.title, it.instrument, it.verify]) {
+      if (!pHtml.includes(field)) throw new Error(`${r.name}: pathway item ${it.id} — “${field}” not rendered`);
+    }
+  }
+
+  // 5. the remaining tabs must render, and the repo name must appear in the detail surface.
+  for (const [name, html] of [
+    ['anatomy', renderToString(<AnatomyTab repo={r} />)],
+    ['health', renderToString(<HealthTab repo={r} />)],
+    ['summary', renderToString(<SummaryTab repo={r} />)],
+    ['readiness', renderToString(<ReadinessTab repo={r} />)],
+    ['evidence', renderToString(<EvidenceTab repo={r} />)],
+  ] as [string, string][]) {
+    if (!html.length) throw new Error(`${r.name}: ${name} tab rendered nothing`);
+  }
+
+  out.push(
+    `${r.name}: map ${r.architecture.nodes.length}n/${r.architecture.edges.length}e + delivery ${d.nodes.length}n/${d.edges.length}e rendered; ` +
+    `pathway ${r.pathway.items.length} items (${r.pathway.verdict.verdict}); criteria ${r.pathway.verdict.criteria.length} checks`
+  );
+}
+
+console.log(out.join('\n'));

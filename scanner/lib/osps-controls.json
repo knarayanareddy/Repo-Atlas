@@ -1,0 +1,454 @@
+{
+ "source": "coreinfrastructure/best-practices-badge criteria/baseline_criteria.yml (OpenSSF Baseline 2026-08-28)",
+ "total": 64,
+ "controls": [
+  {
+   "id": "osps_ac_01_01",
+   "level": 1,
+   "text": "When a user attempts to read or modify a sensitive resource in the project's authoritative repository, the system MUST require the user to complete a multi-factor authentication process.",
+   "category": "MUST",
+   "original": "OSPS-AC-01.01"
+  },
+  {
+   "id": "osps_ac_02_01",
+   "level": 1,
+   "text": "When a new collaborator is added, the version control system MUST require manual permission assignment, or restrict the collaborator permissions to the lowest available privileges by default.",
+   "category": "MUST",
+   "original": "OSPS-AC-02.01"
+  },
+  {
+   "id": "osps_ac_03_01",
+   "level": 1,
+   "text": "When a direct commit is attempted on the project's primary branch, an enforcement mechanism MUST prevent the change from being applied.",
+   "category": "MUST",
+   "original": "OSPS-AC-03.01"
+  },
+  {
+   "id": "osps_ac_03_02",
+   "level": 1,
+   "text": "When an attempt is made to delete the project's primary branch, the version control system MUST treat this as a sensitive activity and require explicit confirmation of intent.",
+   "category": "MUST",
+   "original": "OSPS-AC-03.02"
+  },
+  {
+   "id": "osps_br_01_01",
+   "level": 1,
+   "text": "When a CI/CD pipeline operates on untrusted metadata, those parameters MUST be sanitized and validated prior to use in the pipeline.",
+   "category": "MUST",
+   "original": "OSPS-BR-01.01"
+  },
+  {
+   "id": "osps_br_01_03",
+   "level": 1,
+   "text": "When a CI/CD pipeline operates on untrusted code snapshots, it MUST prevent access to privileged CI/CD credentials and assets.",
+   "category": "MUST",
+   "original": "OSPS-BR-01.03"
+  },
+  {
+   "id": "osps_br_03_01",
+   "level": 1,
+   "text": "When the project lists a URI as an official project channel, that URI MUST be exclusively delivered using encrypted channels.",
+   "category": "MUST",
+   "original": "OSPS-BR-03.01"
+  },
+  {
+   "id": "osps_br_03_02",
+   "level": 1,
+   "text": "When the project lists a URI as an official distribution channel, that channel MUST be protected from adversary-in-the-middle attacks using cryptographically authenticated channels.",
+   "category": "MUST",
+   "original": "OSPS-BR-03.02"
+  },
+  {
+   "id": "osps_br_07_01",
+   "level": 1,
+   "text": "The project MUST prevent the unintentional storage of unencrypted sensitive data, such as secrets and credentials, in the version control system.",
+   "category": "MUST",
+   "original": "OSPS-BR-07.01"
+  },
+  {
+   "id": "osps_do_01_01",
+   "level": 1,
+   "text": "When the project has made a release, the project documentation MUST include user guides for all basic functionality.",
+   "category": "MUST",
+   "original": "OSPS-DO-01.01"
+  },
+  {
+   "id": "osps_do_02_01",
+   "level": 1,
+   "text": "When the project has made a release, the project documentation MUST include a guide for reporting defects.",
+   "category": "MUST",
+   "original": "OSPS-DO-02.01"
+  },
+  {
+   "id": "osps_gv_02_01",
+   "level": 1,
+   "text": "The project MUST have one or more mechanisms for public discussions about proposed changes and usage obstacles.",
+   "category": "MUST",
+   "original": "OSPS-GV-02.01"
+  },
+  {
+   "id": "osps_gv_03_01",
+   "level": 1,
+   "text": "The project documentation MUST include an explanation of the contribution process, or clearly state that public contributions are not accepted",
+   "category": "MUST",
+   "original": "OSPS-GV-03.01"
+  },
+  {
+   "id": "osps_le_02_01",
+   "level": 1,
+   "text": "The license for the source code MUST meet the OSI Open Source Definition or the FSF Free Software Definition.",
+   "category": "MUST",
+   "original": "OSPS-LE-02.01"
+  },
+  {
+   "id": "osps_le_02_02",
+   "level": 1,
+   "text": "The license for the released software assets MUST meet the OSI Open Source Definition or the FSF Free Software Definition.",
+   "category": "MUST",
+   "original": "OSPS-LE-02.02"
+  },
+  {
+   "id": "osps_le_03_01",
+   "level": 1,
+   "text": "The license for the source code MUST be maintained in the corresponding repository's LICENSE file, COPYING file, LICENSES/ directory, or LICENSE/ directory.",
+   "category": "MUST",
+   "original": "OSPS-LE-03.01"
+  },
+  {
+   "id": "osps_le_03_02",
+   "level": 1,
+   "text": "The license for the released software assets MUST be included in the released source code, or in a LICENSE file, COPYING file, or LICENSE/ directory alongside the corresponding release assets.",
+   "category": "MUST",
+   "original": "OSPS-LE-03.02"
+  },
+  {
+   "id": "osps_qa_01_01",
+   "level": 1,
+   "text": "The project's source code repository MUST be publicly readable at a static URL.",
+   "category": "MUST",
+   "original": "OSPS-QA-01.01"
+  },
+  {
+   "id": "osps_qa_01_02",
+   "level": 1,
+   "text": "The version control system MUST contain a publicly readable record of all changes made, who made the changes, and when the changes were made.",
+   "category": "MUST",
+   "original": "OSPS-QA-01.02"
+  },
+  {
+   "id": "osps_qa_02_01",
+   "level": 1,
+   "text": "When the package management system supports it, the source code repository MUST contain a dependency list that accounts for the direct language dependencies.",
+   "category": "MUST",
+   "original": "OSPS-QA-02.01"
+  },
+  {
+   "id": "osps_qa_04_01",
+   "level": 1,
+   "text": "Projects with multiple repositories MUST document a list of codebases that are part of the project.",
+   "category": "MUST",
+   "original": "OSPS-QA-04.01"
+  },
+  {
+   "id": "osps_qa_05_01",
+   "level": 1,
+   "text": "The version control system MUST NOT contain generated executable artifacts.",
+   "category": "MUST",
+   "original": "OSPS-QA-05.01"
+  },
+  {
+   "id": "osps_qa_05_02",
+   "level": 1,
+   "text": "The version control system MUST NOT contain unreviewable binary artifacts.",
+   "category": "MUST",
+   "original": "OSPS-QA-05.02"
+  },
+  {
+   "id": "osps_vm_02_01",
+   "level": 1,
+   "text": "The project documentation MUST contain security contacts.",
+   "category": "MUST",
+   "original": "OSPS-VM-02.01"
+  },
+  {
+   "id": "osps_ac_04_01",
+   "level": 2,
+   "text": "When a CI/CD task is executed with no permissions specified, the CI/CD system MUST default the task's permissions to the lowest permissions granted in the pipeline.",
+   "category": "MUST",
+   "original": "OSPS-AC-04.01"
+  },
+  {
+   "id": "osps_br_02_01",
+   "level": 2,
+   "text": "When an official release is created, that release MUST be assigned a unique version identifier.",
+   "category": "MUST",
+   "original": "OSPS-BR-02.01"
+  },
+  {
+   "id": "osps_br_04_01",
+   "level": 2,
+   "text": "When an official release is created, that release MUST contain a descriptive log of functional and security modifications.",
+   "category": "MUST",
+   "original": "OSPS-BR-04.01"
+  },
+  {
+   "id": "osps_br_05_01",
+   "level": 2,
+   "text": "When a build and release pipeline ingests dependencies, it MUST use standardized tooling where available.",
+   "category": "MUST",
+   "original": "OSPS-BR-05.01"
+  },
+  {
+   "id": "osps_br_06_01",
+   "level": 2,
+   "text": "When an official release is created, that release MUST be signed or accounted for in a signed manifest including each asset's cryptographic hashes.",
+   "category": "MUST",
+   "original": "OSPS-BR-06.01"
+  },
+  {
+   "id": "osps_do_06_01",
+   "level": 2,
+   "text": "When the project has made a release, the project documentation MUST include a description of how the project selects, obtains, and tracks its dependencies.",
+   "category": "MUST",
+   "original": "OSPS-DO-06.01"
+  },
+  {
+   "id": "osps_do_07_01",
+   "level": 2,
+   "text": "The project documentation MUST include instructions on how to build the software, including required libraries, frameworks, SDKs, and dependencies.",
+   "category": "MUST",
+   "original": "OSPS-DO-07.01"
+  },
+  {
+   "id": "osps_gv_01_01",
+   "level": 2,
+   "text": "The project documentation MUST include a list of project members with access to sensitive resources.",
+   "category": "MUST",
+   "original": "OSPS-GV-01.01"
+  },
+  {
+   "id": "osps_gv_01_02",
+   "level": 2,
+   "text": "The project documentation MUST include descriptions of the roles and responsibilities for members of the project",
+   "category": "MUST",
+   "original": "OSPS-GV-01.02"
+  },
+  {
+   "id": "osps_gv_03_02",
+   "level": 2,
+   "text": "The project documentation MUST include a guide for code contributors that includes requirements for acceptable contributions.",
+   "category": "MUST",
+   "original": "OSPS-GV-03.02"
+  },
+  {
+   "id": "osps_le_01_01",
+   "level": 2,
+   "text": "The version control system MUST require all code contributors to assert that they are legally authorized to make the associated contributions on every commit.",
+   "category": "MUST",
+   "original": "OSPS-LE-01.01"
+  },
+  {
+   "id": "osps_qa_03_01",
+   "level": 2,
+   "text": "When a commit is made to the primary branch, any automated status checks for commits MUST pass or be manually bypassed.",
+   "category": "MUST",
+   "original": "OSPS-QA-03.01"
+  },
+  {
+   "id": "osps_qa_06_01",
+   "level": 2,
+   "text": "Prior to a commit being accepted, the project's CI/CD pipelines MUST run at least one automated test suite to ensure the changes meet expectations.",
+   "category": "MUST",
+   "original": "OSPS-QA-06.01"
+  },
+  {
+   "id": "osps_sa_01_01",
+   "level": 2,
+   "text": "When the project has made a release, the project documentation MUST include design documentation demonstrating all actions and actors within the system.",
+   "category": "MUST",
+   "original": "OSPS-SA-01.01"
+  },
+  {
+   "id": "osps_sa_02_01",
+   "level": 2,
+   "text": "When the project has made a release, the project documentation MUST include descriptions of all external software interfaces of the released software assets.",
+   "category": "MUST",
+   "original": "OSPS-SA-02.01"
+  },
+  {
+   "id": "osps_sa_03_01",
+   "level": 2,
+   "text": "When the project has made a release, the project MUST perform a security assessment to understand the most likely and impactful potential security problems that could occur within the software.",
+   "category": "MUST",
+   "original": "OSPS-SA-03.01"
+  },
+  {
+   "id": "osps_vm_01_01",
+   "level": 2,
+   "text": "The project documentation MUST include a policy for coordinated vulnerability disclosure (CVD), with a clear timeframe for response.",
+   "category": "MUST",
+   "original": "OSPS-VM-01.01"
+  },
+  {
+   "id": "osps_vm_03_01",
+   "level": 2,
+   "text": "The project documentation MUST provide a means for private vulnerability reporting directly to the security contacts within the project.",
+   "category": "MUST",
+   "original": "OSPS-VM-03.01"
+  },
+  {
+   "id": "osps_vm_04_01",
+   "level": 2,
+   "text": "The project documentation MUST publicly publish data about discovered vulnerabilities.",
+   "category": "MUST",
+   "original": "OSPS-VM-04.01"
+  },
+  {
+   "id": "osps_ac_04_02",
+   "level": 3,
+   "text": "When a job is assigned permissions in a CI/CD pipeline, the source code or configuration MUST only assign the minimum privileges necessary for the corresponding activity.",
+   "category": "MUST",
+   "original": "OSPS-AC-04.02"
+  },
+  {
+   "id": "osps_br_01_04",
+   "level": 3,
+   "text": "CI/CD pipelines which accept trusted collaborator input MUST sanitize and validate that input prior to use in the pipeline.",
+   "category": "MUST",
+   "original": "OSPS-BR-01.04"
+  },
+  {
+   "id": "osps_br_02_02",
+   "level": 3,
+   "text": "When an official release is created, all assets within that release MUST be clearly associated with the release identifier or another unique identifier for the asset.",
+   "category": "MUST",
+   "original": "OSPS-BR-02.02"
+  },
+  {
+   "id": "osps_br_07_02",
+   "level": 3,
+   "text": "The project MUST define a policy for managing secrets and credentials used by the project. The policy should include guidelines for storing, accessing, and rotating secrets and credentials.",
+   "category": "MUST",
+   "original": "OSPS-BR-07.02"
+  },
+  {
+   "id": "osps_do_03_01",
+   "level": 3,
+   "text": "When the project has made a release, the project documentation MUST contain instructions to verify the integrity and authenticity of the release assets.",
+   "category": "MUST",
+   "original": "OSPS-DO-03.01"
+  },
+  {
+   "id": "osps_do_03_02",
+   "level": 3,
+   "text": "When the project has made a release, the project documentation MUST contain instructions to verify the expected identity of the person or process authoring the software release.",
+   "category": "MUST",
+   "original": "OSPS-DO-03.02"
+  },
+  {
+   "id": "osps_do_04_01",
+   "level": 3,
+   "text": "When the project has made a release, the project documentation MUST include a descriptive statement about the scope and duration of support for each release.",
+   "category": "MUST",
+   "original": "OSPS-DO-04.01"
+  },
+  {
+   "id": "osps_do_05_01",
+   "level": 3,
+   "text": "When the project has made a release, the project documentation MUST provide a descriptive statement when releases or versions will no longer receive security updates.",
+   "category": "MUST",
+   "original": "OSPS-DO-05.01"
+  },
+  {
+   "id": "osps_gv_04_01",
+   "level": 3,
+   "text": "The project documentation MUST have a policy that code collaborators are reviewed prior to granting escalated permissions to sensitive resources.",
+   "category": "MUST",
+   "original": "OSPS-GV-04.01"
+  },
+  {
+   "id": "osps_qa_02_02",
+   "level": 3,
+   "text": "When the project has made a release, all compiled released software assets MUST be delivered with a software bill of materials.",
+   "category": "MUST",
+   "original": "OSPS-QA-02.02"
+  },
+  {
+   "id": "osps_qa_04_02",
+   "level": 3,
+   "text": "When the project has made a release comprising multiple source code repositories, all subprojects MUST enforce security requirements that are as strict or stricter than the primary codebase.",
+   "category": "MUST",
+   "original": "OSPS-QA-04.02"
+  },
+  {
+   "id": "osps_qa_06_02",
+   "level": 3,
+   "text": "The project documentation MUST clearly document when and how tests are run.",
+   "category": "MUST",
+   "original": "OSPS-QA-06.02"
+  },
+  {
+   "id": "osps_qa_06_03",
+   "level": 3,
+   "text": "The project documentation MUST include a policy that all major changes to the software produced by the project should add or update tests of the functionality in an automated test suite.",
+   "category": "MUST",
+   "original": "OSPS-QA-06.03"
+  },
+  {
+   "id": "osps_qa_07_01",
+   "level": 3,
+   "text": "When a commit is made to the primary branch, the project's version control system MUST require at least one non-author human approval of the changes before merging.",
+   "category": "MUST",
+   "original": "OSPS-QA-07.01"
+  },
+  {
+   "id": "osps_sa_03_02",
+   "level": 3,
+   "text": "When the project has made a release, the project MUST perform a threat modeling and attack surface analysis to understand and protect against attacks on critical code paths, functions, and interactions within the system.",
+   "category": "MUST",
+   "original": "OSPS-SA-03.02"
+  },
+  {
+   "id": "osps_vm_04_02",
+   "level": 3,
+   "text": "Any vulnerabilities in the software components not affecting the project MUST be accounted for in a VEX document, augmenting the vulnerability report with non-exploitability details.",
+   "category": "MUST",
+   "original": "OSPS-VM-04.02"
+  },
+  {
+   "id": "osps_vm_05_01",
+   "level": 3,
+   "text": "The project documentation MUST include a policy that defines a threshold for remediation of SCA findings related to vulnerabilities and licenses.",
+   "category": "MUST",
+   "original": "OSPS-VM-05.01"
+  },
+  {
+   "id": "osps_vm_05_02",
+   "level": 3,
+   "text": "The project documentation MUST include a policy to address SCA violations prior to any release.",
+   "category": "MUST",
+   "original": "OSPS-VM-05.02"
+  },
+  {
+   "id": "osps_vm_05_03",
+   "level": 3,
+   "text": "All changes to the project's codebase MUST be automatically evaluated against a documented policy for malicious dependencies and known vulnerabilities in dependencies, then blocked in the event of violations, except when declared and suppressed as non-exploitable.",
+   "category": "MUST",
+   "original": "OSPS-VM-05.03"
+  },
+  {
+   "id": "osps_vm_06_01",
+   "level": 3,
+   "text": "The project documentation MUST include a policy that defines a threshold for remediation of SAST findings.",
+   "category": "MUST",
+   "original": "OSPS-VM-06.01"
+  },
+  {
+   "id": "osps_vm_06_02",
+   "level": 3,
+   "text": "All changes to the project's codebase MUST be automatically evaluated against a documented policy for security weaknesses and blocked in the event of violations except when declared and suppressed as non-exploitable.",
+   "category": "MUST",
+   "original": "OSPS-VM-06.02"
+  }
+ ]
+}
