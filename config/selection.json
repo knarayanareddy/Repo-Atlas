@@ -398,5 +398,55 @@
     "name": "IBM-Qiskit",
     "bucket": "quantum-computing subject with no CI (TypeScript)",
     "reason": "Written before scanning, from GitHub metadata only: ~1.8 MB TypeScript-primary, no licence, no workflows, no homepage, no description, four languages (CSS, HTML, Python, TypeScript). The only quantum-computing subject in the portfolio, and it carries a third party's product name while not being a fork. Tests attribution again from a different direction: a name borrowed from an upstream project, with no fork relationship recorded."
+  },
+  {
+    "name": "Haven",
+    "bucket": "most branches in the portfolio, with full project hygiene (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~8.5 MB TypeScript, MIT-licensed, 49 BRANCHES (the most in the portfolio), 45 MERGED PULL REQUESTS (of 45 closed), eight languages, and workflows including pr.yml, production-checks.yml and deploy.yml. One of only eight repositories in the eligible pool with a SECURITY.md, and it also has CODE_OF_CONDUCT.md and CONTRIBUTING.md. Created 2026-06-20, ten days AFTER Haven-build. Two things to test: whether DORA lead time is finally measurable from created_at to merged_at over 45 real PRs, and whether the readiness checks for security contact, contributing guide and code of conduct pass for the first time."
+  },
+  {
+    "name": "Haven-build",
+    "bucket": "the older half of the Haven pair (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~2.7 MB TypeScript, MIT-licensed, 14 branches, 10 merged pull requests (of 11 closed), eight languages, workflows ci.yml, deploy.yml and production-checks.yml, and SECURITY.md plus CODE_OF_CONDUCT.md and CONTRIBUTING.md. Created 2026-06-10 - TEN DAYS BEFORE Haven, despite the name reading like the derived one. The succession is therefore the opposite of what the names suggest, and the atlas must report each repository's own evidence rather than infer a lineage from naming. Together with Haven this is the batch's first family pair."
+  },
+  {
+    "name": "Nimbus",
+    "bucket": "second repository with CodeQL, and Pages without a URL (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~20 MB TypeScript, no licence, 19 branches, 14 merged pull requests, five languages, has_pages=true with NO homepage, and workflows including CODEQL-ANALYSIS.YML and deploy-pages.yml. Only the second repository in the portfolio with a CodeQL job, after ClimaProtect, so the question of whether existing security instrumentation is recognised rather than recommended again is now testable twice. Also a large DORA sample."
+  },
+  {
+    "name": "onegov2-spatial-assistant",
+    "bucket": "fork with real collaboration history (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~54 MB Python, fork=true, Apache-2.0, 12 branches, 11 merged pull requests, seven languages, one workflow (ci.yml), described as 'Starter repository for the OneGov #2 AI Hackat...', and a homepage on alkem.io - an external hackathon challenge page this user does not own. Batch 8's forks had no pull requests; this one has ten. Tests whether a fork's collaboration history is reported as this repository's own while its derivation is still recorded, and whether an external challenge page is mistaken for a deployment."
+  },
+  {
+    "name": "Autoorg",
+    "bucket": "the only repository with Dependabot (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~9.5 MB TypeScript, MIT-licensed, GitHub Pages homepage, 5 branches, 3 merged pull requests (of 5 closed), five languages, CONTRIBUTING.md, and a .github/dependabot.yml - the only Dependabot configuration in the portfolio. Workflows are ci.yml and cd.yml, so it is also the first subject with an explicit CD job. Tests whether automated dependency updating is recognised as present rather than recommended as a gap, which is the same question ClimaProtect's SBOM job asks from the other direction."
+  },
+  {
+    "name": "MEMEX",
+    "bucket": "full hygiene file set with no pull requests (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~531 KB Python, MIT-licensed, no homepage, 2 branches, ZERO merged pull requests, five languages, one workflow (ci.yml), and all three of SECURITY.md, CODE_OF_CONDUCT.md and CONTRIBUTING.md. 'MEMEX is a local-first, privacy-preserving, se...'. The control for this batch: complete documentation hygiene and no collaboration history at all. Hygiene files must not be read as process, and their presence must not raise the stage."
+  },
+  {
+    "name": "GHOSTWRITER-CLI",
+    "bucket": "smallest repository with the full hygiene file set (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~171 KB Python, MIT-licensed, no homepage, 2 branches, zero merged pull requests, three languages, workflows ci.yml and release.yml, and SECURITY.md plus CODE_OF_CONDUCT.md and CONTRIBUTING.md. 'GhostWriter is a local-first, privacy-preservi...'. Shares its premise with MEMEX at a tenth of the size. Tests whether the hygiene checks pass identically at 171 KB and 531 KB, and whether a release workflow on a tiny CLI is reported the same way as on a large one."
+  },
+  {
+    "name": "briefing-buddy",
+    "bucket": "old repository with a security contact (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.4 MB TypeScript, no licence, no homepage, 5 branches, 2 merged pull requests, five languages, one workflow (ci.yml), and a SECURITY.md. Created 2026-03-21, among the oldest in the portfolio. Tests a small DORA sample of two PRs - enough to compute a median lead time but not enough to mean much - and whether the scanner says so rather than presenting two data points as a trend."
+  },
+  {
+    "name": "Legacyvault",
+    "bucket": "the earlier half of the LegacyVault pair (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~552 KB TypeScript, no licence, no homepage, 2 branches, zero merged pull requests, SEVEN languages, and no workflows at all. Created 2026-05-04, two days before LEGACYVAULTV1.0. No description, so the relationship between the two is inferable only from names and dates - which is exactly why neither may be asserted. The atlas must report two separate subjects with their own evidence."
+  },
+  {
+    "name": "LEGACYVAULTV1.0",
+    "bucket": "the later half of the LegacyVault pair, deployed (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.2 MB TypeScript, no licence, GitHub Pages homepage, 3 branches, zero merged pull requests, seven languages, and workflows deploy-showcase.yml and test.yml. Created 2026-05-06, two days AFTER Legacyvault, and described as 'LegacyVault is a Solana-native digital estate...'. Larger, deployed, documented and CI-backed where its predecessor is none of those. Tests whether an obvious succession is reported as observed fact (two repositories, two dates) rather than as a claimed lineage."
   }
 ]
