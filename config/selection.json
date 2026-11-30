@@ -148,5 +148,55 @@
     "name": "CHRONOMAP",
     "bucket": "documentation-only, smallest in the portfolio (no detected language)",
     "reason": "Written before scanning, from GitHub metadata only: ~97 KB, no detected language, no workflows, no licence, 'local-first, passively self-building knowledge'. The smallest repository in any batch. Expected spec only with a documents map. Included as the floor: if the template invents structure here, it will invent it everywhere."
+  },
+  {
+    "name": "DAEMON-CHOIR",
+    "bucket": "tiny Rust project, stale (no CI)",
+    "reason": "Written before scanning, from GitHub metadata only: ~136 KB Rust, no licence, no workflows, no homepage, 'local, kernel-aware, generative ambient'. Last pushed 2026-06-13, so it is the stalest repository in any batch. Fourth and smallest Rust repository, which completes Rust coverage: two large, one small with CI, one small without."
+  },
+  {
+    "name": "sylva",
+    "bucket": "replica of another author's project (HTML)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.9 MB HTML, no licence, no workflows, no homepage, described as 'Replica of MengTo/sylva - interactive Three.js moss world'. Included because it is a replica that GitHub does not record as a fork (fork=false). Tests attribution: does the atlas note that the work derives from someone else's repository, or present it as original? A replica with no licence is also the sharpest licensing case in the portfolio."
+  },
+  {
+    "name": "ikea3dbuilder",
+    "bucket": "largest JavaScript repository (no metadata at all)",
+    "reason": "Written before scanning, from GitHub metadata only: ~126 MB JavaScript, no licence, no workflows, no homepage and no description. The largest JavaScript repository here, and the largest repository of any kind with no description at all. Tests scale in a language whose earlier samples were small, and what the summary says when GitHub offers nothing but a size."
+  },
+  {
+    "name": "Bunqsy",
+    "bucket": "background daemon with a live URL but no CI (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~55 MB TypeScript, no licence, no workflows, GitHub Pages homepage, 'The Always-On Background Financial Guardian'. The inverse of batch 3's roomsmith: a live URL with no pipeline behind it. Expected deployed/in use on the observed URL alone, with the absence of CI reported as a gap rather than smoothed over. Financial domain, so secrets handling matters."
+  },
+  {
+    "name": "proofpilot",
+    "bucket": "payment-adjacent application (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~21 MB Python, no licence, no workflows, GitHub Pages homepage, 'Move the shipment. Never the payment. Bounded supplier-m...'. Second financial subject in the batch. The description makes a strong claim about never moving money; the interesting question is whether anything in the tree supports it, and the template must report the claim as a claim."
+  },
+  {
+    "name": "dutch-tutor-dataset",
+    "bucket": "dataset generator with a committed database (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~42 MB Python, no licence, no workflows, no homepage, 'Dutch tutor dataset generator, SQLite lexicon DB, and de...'. The description names a SQLite database, so this is the test of whether a committed database file is picked up by the Binary-Artifacts scorecard check and reported with a ref. Whether such a file is actually committed is exactly what the scan must determine; nothing is assumed here."
+  },
+  {
+    "name": "Courserefresh",
+    "bucket": "deploy workflow with no live URL (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~48 MB TypeScript, no licence, one workflow (deploy-viz-pages.yml), and no homepage in metadata. Deliberately paired against Bunqsy: a deployment pipeline with no observable URL. Expected result is that the scanner does NOT claim deployed/in use from the workflow's existence alone. If it does, that is a bug in the stage rules."
+  },
+  {
+    "name": "doorway",
+    "bucket": "tiny JavaScript project with CI",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.4 MB JavaScript, no licence, one workflow (ci.yml), no homepage, 'UNICRI Stop Before It Starts - Plug-and-play search warn...'. A small repository with a real pipeline, the JavaScript counterpart to DEADDROP-OS and DIGITAL-WILL. Three small repos across three languages now test whether the pathway scales down without being padded."
+  },
+  {
+    "name": "phalanx",
+    "bucket": "tiny HTML project (no CI)",
+    "reason": "Written before scanning, from GitHub metadata only: ~324 KB HTML, no licence, no workflows, no homepage, no description. The smallest HTML repository in the portfolio. Expected a small map and a short pathway; included as the HTML floor alongside CHRONOMAP as the overall floor."
+  },
+  {
+    "name": "LocoworkerV1.0",
+    "bucket": "documentation-only with an expansive claim (no detected language)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1 MB, no detected language, no licence, no workflows, no homepage, described as 'The Ultimate Agentic Workspace'. Last pushed 2026-05-08. Expected spec only with a documents map. Paired with CHRONOMAP: both are docs-only, but this one carries a large claim and no source language, which tests that the stage comes from the tree and not from the description."
   }
 ]
