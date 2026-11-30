@@ -348,5 +348,55 @@
     "name": "3dexperimentation",
     "bucket": "large repository with no description (TypeScript)",
     "reason": "Written before scanning, from GitHub metadata only: ~35 MB TypeScript, no licence, no description, GitHub Pages homepage, one workflow (pages.yml). Large, deployed and silent about itself. Tests that the map, the summary and the node explanations come entirely from the tree when the author has written nothing, and that the absence of a description is reported as an absence rather than filled in."
+  },
+  {
+    "name": "supply-chain",
+    "bucket": "fork of a build-tooling repository (Starlark, Go, Python, Shell)",
+    "reason": "Written before scanning, from GitHub metadata only: ~490 KB, fork=true, Apache-2.0, no primary language, 18 git tags, languages Go, Python, Shell and STARLARK, and five release-related files in .github/workflows (ci.sh, ci.yml, release_metadata.yml, release_prep.sh, release_tools.yml). The first fork in any batch, and the first subject containing Starlark. Three tests at once: whether fork status is recorded and attributed rather than treated as original work, whether a language with no detector degrades the analysis silently or is reported as unknown, and whether 18 tags satisfy the 'Git tags / releases' readiness check."
+  },
+  {
+    "name": "rules_js",
+    "bucket": "fork with the most tags in the portfolio (Starlark, 8 languages)",
+    "reason": "Written before scanning, from GitHub metadata only: ~29 MB, fork=true, Apache-2.0, 30 git tags (the most in the portfolio), eight languages including Starlark, Go Template and Less, homepage on a domain this user does not own (docs.aspect.build), described as 'High-performance Bazel rules for running Node.js too...'. A fork of an upstream project with its own documentation site. The sharpest attribution test available: the atlas must make clear this is derived work, must not claim the upstream documentation as this repository's, and must not read the polished homepage as evidence about the tree."
+  },
+  {
+    "name": "workshop-agentic-harness",
+    "bucket": "most polyglot repository in the portfolio (9 languages)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.2 MB TypeScript-primary, NOASSERTION licence, one workflow (ci.yml), no homepage, and NINE languages: Batchfile, CSS, Dockerfile, HTML, Java, JavaScript, Kotlin, Shell, TypeScript. More languages than any other repository here. Tests whether the architecture map layers a genuinely mixed tree coherently, and whether Java, Kotlin, Dockerfile and Batchfile - none of which earlier batches contained - are handled or reported as unknown."
+  },
+  {
+    "name": "Harness-Zero",
+    "bucket": "six languages including Swift, with tags (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~5 MB Python-primary, no licence, one workflow (ci.yml), 2 git tags, 1 open issue, and six languages: CSS, HTML, JavaScript, Python, Shell and SWIFT. The only repository in the portfolio containing Swift. Tests a compiled mobile language appearing inside an otherwise web-shaped tree, and whether the map separates it or flattens it into the web layers."
+  },
+  {
+    "name": "appbuilder",
+    "bucket": "small polyglot repository with tags (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.4 MB TypeScript-primary, no licence, one workflow (ci.yml), 2 git tags, 1 open issue, four languages (CSS, HTML, JavaScript, TypeScript), described as 'building apps for my android phone'. A modest repository that nonetheless has version tags, CI and an issue. Included as the ordinary case among these extremes: the batch should show that tags and CI are recorded the same way at 1.4 MB as at 29 MB."
+  },
+  {
+    "name": "Vibecode-like-a-dev",
+    "bucket": "policy-as-code repository (Open Policy Agent)",
+    "reason": "Written before scanning, from GitHub metadata only: ~2.7 MB JavaScript-primary, MIT-licensed, three workflows (ci.yml, live-agent-benchmark.yml, release.yml), 1 open issue, and four languages including OPEN POLICY AGENT. The only repository in the portfolio containing Rego/OPA policy files. Tests whether policy-as-code is recognised at all, and whether a benchmark workflow is reported as a recommended check rather than as evidence of performance."
+  },
+  {
+    "name": "Impeccable",
+    "bucket": "tagged repository with no detectable language",
+    "reason": "Written before scanning, from GitHub metadata only: ~972 KB, no detected language, no licence, no workflows, no homepage, no description, and 1 git tag. A repository that has been versioned but whose contents GitHub cannot classify at all. Tests whether a tag alone raises any readiness signal - it must not - and what the map shows when there is no language to layer by."
+  },
+  {
+    "name": "groundtruth",
+    "bucket": "small polyglot repository (TypeScript, 5 languages)",
+    "reason": "Written before scanning, from GitHub metadata only: ~634 KB TypeScript-primary, no licence, one workflow (ci.yml), no tags, no homepage, five languages (CSS, HTML, JavaScript, Shell, TypeScript). The name asserts ground truth, which is a claim about correctness the tree cannot support. Included alongside benchmark and skillbench, the two other evaluation-shaped repositories, to see whether three methodology repositories are described consistently."
+  },
+  {
+    "name": "EDTH-Hackathon",
+    "bucket": "last HTML-primary repository in the portfolio (6 languages)",
+    "reason": "Written before scanning, from GitHub metadata only: ~3.9 MB HTML-primary, no licence, no workflows, no homepage, and six languages: CSS, HTML, JavaScript, Python, Shell, TypeScript. The last HTML-primary repository not yet scanned, and polyglot despite its primary language. Tests whether an HTML-primary label survives contact with a tree that contains Python and TypeScript."
+  },
+  {
+    "name": "IBM-Qiskit",
+    "bucket": "quantum-computing subject with no CI (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.8 MB TypeScript-primary, no licence, no workflows, no homepage, no description, four languages (CSS, HTML, Python, TypeScript). The only quantum-computing subject in the portfolio, and it carries a third party's product name while not being a fork. Tests attribution again from a different direction: a name borrowed from an upstream project, with no fork relationship recorded."
   }
 ]
