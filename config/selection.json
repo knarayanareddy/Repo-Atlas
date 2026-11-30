@@ -448,5 +448,55 @@
     "name": "LEGACYVAULTV1.0",
     "bucket": "the later half of the LegacyVault pair, deployed (TypeScript)",
     "reason": "Written before scanning, from GitHub metadata only: ~1.2 MB TypeScript, no licence, GitHub Pages homepage, 3 branches, zero merged pull requests, seven languages, and workflows deploy-showcase.yml and test.yml. Created 2026-05-06, two days AFTER Legacyvault, and described as 'LegacyVault is a Solana-native digital estate...'. Larger, deployed, documented and CI-backed where its predecessor is none of those. Tests whether an obvious succession is reported as observed fact (two repositories, two dates) rather than as a claimed lineage."
+  },
+  {
+    "name": "LitPlay",
+    "bucket": "containerised with full hygiene files at tiny size (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~415 KB TypeScript, no licence, no homepage, 3 branches, 2 open issues, 7+ commits, no merged pull requests, and at the root docker-compose.yml, .env.example, SECURITY.md and CONTRIBUTING.md. 'LitPlay is a voice-gated game platform where...'. The most complete configuration-and-documentation set in the portfolio at one of the smallest sizes. Tests whether a compose file and an env template are read as declared requirements rather than as evidence of a running system."
+  },
+  {
+    "name": "cognition",
+    "bucket": "smallest containerised repository (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~92 KB Python, no licence, no homepage, 3 branches, 2 open issues, 6+ commits, no merged pull requests, and both docker-compose.yml and Dockerfile at the root. The smallest repository in the portfolio with container definitions. Paired with LitPlay: the same signal at a quarter of the size, with no hygiene files at all. Tests whether the container evidence is recorded identically when nothing else supports it."
+  },
+  {
+    "name": "Oracle",
+    "bucket": "third-party product name, containerised, almost no history (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~230 KB Python, no licence, no homepage, ONE branch, 3 commits, no merged pull requests, and docker-compose.yml, .env.example and CONTRIBUTING.md at the root. Carries the name of a major vendor's product while not being a fork - the same attribution question IBM-Qiskit raised, in a different language and with far less code. Tests whether a borrowed name and a CONTRIBUTING.md are allowed to imply maturity that three commits cannot support."
+  },
+  {
+    "name": "Firstcommit",
+    "bucket": "Dockerfile and env template with a name that claims otherwise (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.7 MB TypeScript, no licence, no homepage, 5 branches, 2 open issues, 19+ commits, 2 merged pull requests, and Dockerfile plus .env.example at the root. The repository is named 'Firstcommit' but has five branches, two merged pull requests and container definitions. The name is a claim about the repository's state that its own metadata contradicts; the atlas must report the evidence and not the name."
+  },
+  {
+    "name": "mind-load-hub",
+    "bucket": "high commit volume with no pull-request workflow (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~508 KB TypeScript, no licence, no homepage, 2 branches, 1 open issue, 100+ commits, TWO contributors, and zero merged pull requests. The sharpest contrast in the batch: a hundred commits from two people and not one pull request. Tests whether commit cadence is reported from history while lead time is honestly recorded as unmeasurable, and whether a two-contributor repository is described any differently from a single-author one."
+  },
+  {
+    "name": "launchsim",
+    "bucket": "high volume, two contributors, and hygiene files (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.1 MB TypeScript, no licence, no homepage, 4 branches, 100+ commits, two contributors, 3 merged pull requests, and .env.example plus SECURITY.md and CONTRIBUTING.md at the root. Created 2026-04-15, among the older repositories here. Combines every signal this batch is testing - volume, collaboration, declared configuration and hygiene documentation - in one mid-sized subject."
+  },
+  {
+    "name": "ghostnote-ui-shell",
+    "bucket": "oldest subject in the batch with real collaboration (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~727 KB TypeScript, MIT-licensed, no homepage, 7 branches, 82+ commits, two contributors, 6 merged pull requests, and .env.example plus CONTRIBUTING.md. Created 2026-04-01, the oldest repository in this batch. A long history with a real pull-request workflow and a permissive licence. Tests whether a long cadence over many months is reported differently from the same number of commits compressed into a few weeks."
+  },
+  {
+    "name": "Clickfuse",
+    "bucket": "most merged pull requests relative to size (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~486 KB TypeScript, MIT-licensed, an empty homepage field, 7 branches, 28+ commits, 11 merged pull requests, and .env.example. 'Instead of returning a paragraph, it builds ...'. Eleven merged pull requests in a repository under half a megabyte: the highest ratio of collaboration to code in the portfolio. Tests whether a dense pull-request history raises the stage on its own - it must not, without evidence in the tree."
+  },
+  {
+    "name": "so101-domain-operator",
+    "bucket": "robotics operator with two contributors (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~606 KB TypeScript, no licence, GitHub Pages homepage, 2 branches, 1 open issue, 18+ commits, two contributors, no merged pull requests, and .env.example. 'Domain-scoped SO-101 robot operator: Script ...'. The only robotics subject in the portfolio, and one whose declared environment variables plausibly include device and serial configuration. Tests how required-but-absent configuration is reported when the missing values are physical rather than secret."
+  },
+  {
+    "name": "Menumind",
+    "bucket": "largest repository in the batch, declared configuration only (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~39 MB TypeScript, no licence, no homepage, 3 branches, 2 open issues, 11+ commits, no merged pull requests, no description, and .env.example at the root. Large and silent, with a single configuration signal. The scale case for this batch: whether an env template is treated the same way at 39 MB as at 92 KB, and whether the absence of a description is reported as an absence."
   }
 ]
