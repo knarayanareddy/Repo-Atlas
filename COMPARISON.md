@@ -1,5 +1,11 @@
 # Three-way comparison — for a second opinion
 
+> **Historical.** The three builds compared below (`repo-atlas-dashboard`, `repo-atlas-visualizer`,
+> `repo-atlas-combined`) were removed from this repository once the fourth, merged build became the
+> template at the root. They are still in git history (`git show 9bdff82:packages/`). This document is
+> kept because the reasoning in it — why a hand-authored atlas cannot be regenerated, why the scanner
+> wins — is what the current build is built on.
+
 Three builds, same goal: understand a GitHub portfolio without running any of it.
 
 | | **repo-atlas-dashboard** | **repo-atlas-visualizer** | **repo-atlas-combined** |
@@ -71,3 +77,14 @@ The merge is not finished. In order of value:
 
 Items 1 and 2 are presentation-only and carry no risk to the evidence model. Items 3 and 4 extend
 the contract and should bump `Atlas.schema`.
+
+### Status in this build (the fourth, merged one)
+
+Items **1**, **2** and **4** are done: `FlowMap` + `NodePanel` render the scanner's graph, `QuickScan`
+is tree-only in the browser, and the scanner emits `source` itself (`scanner/lib/provenance.mjs`,
+enforced at scan time), so `migrate-provenance.mjs` is only for upgrading older atlases. Item 3 is
+partly done: `c4` and `scorecard` are populated, `drift` is not.
+
+This folder is also the merge of the two standalone builds that were reviewed side by side: this Vite
+stack, plus the other build's `render-check.mjs` and its two extra validator checks (verdict shape,
+secrets). See the "How this build was merged" section of `README.md`.

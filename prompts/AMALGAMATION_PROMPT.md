@@ -4,6 +4,14 @@ You have access to one repository, `knarayanareddy/Repo-Atlas` (branch `main`), 
 Everything below that describes the repository is verifiable there — check it rather than trusting
 this text.
 
+> **Status: this task is complete, and the paths below no longer exist.** It asked for three builds to
+> be synthesised into one reusable template. That happened, and the result is now the repository root
+> itself — `README.md`, `scanner/`, `scripts/`, `src/`, `blueprint/`. The three builds this prompt
+> refers to (`packages/repo-atlas-dashboard|visualizer|combined/`) were deleted once the merged build
+> replaced them; they remain in git history (`git show 9bdff82:packages/`). Kept as the record of the
+> requirements and the reasoning. **To run the template over more repositories, use
+> `prompts/TEMPLATE_RUN_PROMPT.md` instead.**
+
 ---
 
 ## 0. Provenance: what is primary evidence and what is inference
