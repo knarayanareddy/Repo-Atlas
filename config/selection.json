@@ -198,5 +198,55 @@
     "name": "LocoworkerV1.0",
     "bucket": "documentation-only with an expansive claim (no detected language)",
     "reason": "Written before scanning, from GitHub metadata only: ~1 MB, no detected language, no licence, no workflows, no homepage, described as 'The Ultimate Agentic Workspace'. Last pushed 2026-05-08. Expected spec only with a documents map. Paired with CHRONOMAP: both are docs-only, but this one carries a large claim and no source language, which tests that the stage comes from the tree and not from the description."
+  },
+  {
+    "name": "project-star-catcher",
+    "bucket": "largest TypeScript repository (no metadata)",
+    "reason": "Written before scanning, from GitHub metadata only: ~106 MB TypeScript, no licence, no workflows, no homepage, and a description that is a title ('STAR CATCHER - Episode I: The Hollow Tide'). The largest TypeScript repository in the portfolio and twice deferred from earlier batches. Tests scale in the portfolio's most common language, where every earlier large sample was Python or Rust."
+  },
+  {
+    "name": "ghosthandshake",
+    "bucket": "largest repository in the portfolio, with key material in CI (HTML)",
+    "reason": "Written before scanning, from GitHub metadata only: ~148 MB HTML, no licence, no description, and three workflows: deploy-pages.yml, deploy-testnet.yml and seed-pairs.yml. The largest repository in any batch, so it is the honest stress case for the scanner's file-read budget. The workflow names are the reason it is here: something generates seed or key pairs in CI and deploys to a testnet. Whether that produces a TW-KEY1 or TW-CI2 finding, and whether any secret-shaped string is reported by location only, is exactly what this subject is for."
+  },
+  {
+    "name": "harvestgrid",
+    "bucket": "full delivery chain (Python, MIT)",
+    "reason": "Written before scanning, from GitHub metadata only: ~46 MB Python, MIT-licensed, one workflow (pages.yml), GitHub Pages homepage, 'Longitudinal backyard fruit tree observation, harvest wi...'. Licence, CI and a live URL all present: the Python reference case, the counterpart to batch 3's roomsmith in TypeScript. Expected deployed/in use on an observed URL."
+  },
+  {
+    "name": "Agentcrash",
+    "bucket": "deployed with CI but no description (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~43 MB TypeScript, no licence, one workflow (pages.yml), GitHub Pages homepage, and no description at all. Tests a repository that has the delivery evidence but offers no account of itself: the map and the summary must come from the tree, and the absence of a description must not be filled in."
+  },
+  {
+    "name": "baoscroll",
+    "bucket": "JavaScript with a QA workflow",
+    "reason": "Written before scanning, from GitHub metadata only: ~34 MB JavaScript, no licence, no homepage, two workflows: clockmaker-qa.yml and deploy.yml. Included because a QA job is neither ci nor deploy, and no earlier subject had one. Tests whether a test-shaped workflow is recorded as a check this scanner recommends and never runs, rather than being mistaken for evidence that tests pass."
+  },
+  {
+    "name": "keepsake",
+    "bucket": "small MIT-licensed HTML project",
+    "reason": "Written before scanning, from GitHub metadata only: ~1 MB HTML, MIT-licensed, no workflows, no homepage, no description. One of very few MIT-licensed HTML repositories here. The middle of this batch's HTML size bracket: 142 KB, 1 MB, 148 MB - a thousand-fold range in one language."
+  },
+  {
+    "name": "proofpress-evidence-portal",
+    "bucket": "smallest HTML repository",
+    "reason": "Written before scanning, from GitHub metadata only: ~142 KB HTML, no licence, no workflows, no homepage, no description. The smallest HTML repository in the portfolio, and the floor of the HTML bracket above. Expected a small map and a short pathway; if the template invents structure at this size it will invent it everywhere."
+  },
+  {
+    "name": "ha-house-control",
+    "bucket": "tiny home-automation project with release automation (JavaScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~331 KB JavaScript, no licence, one workflow (release.yml), no homepage, last pushed 2026-11-19. The smallest repository in the portfolio with release automation, and only the second with any. Home-automation control usually means tokens in configuration, so this also tests secret handling in a very small tree where there is nowhere to hide."
+  },
+  {
+    "name": "jointcheck-solder-inspection",
+    "bucket": "hardware inspection with full CI and deploy (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~10 MB Python, NOASSERTION licence, two workflows (ci.yml, deploy-pages.yml), no homepage, 'JointCheck: Solder Joint Workmanship Inspection with Pro...'. A mid-sized Python project with both CI and deployment but no live URL in metadata - the Courserefresh case again in a different language, so the stage rule is tested twice rather than once."
+  },
+  {
+    "name": "Ideasgalore",
+    "bucket": "documentation-only, largest with no detected language",
+    "reason": "Written before scanning, from GitHub metadata only: ~3.4 MB, no detected language, no licence, no workflows, no homepage, no description, last pushed 2026-09-20. The largest remaining repository with no detected language. Expected spec only with a documents map. Paired with CHRONOMAP and LocoworkerV1.0 it makes three docs-only subjects at different sizes, which is enough to say whether the documents path scales."
   }
 ]
