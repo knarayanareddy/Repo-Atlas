@@ -31,4 +31,4 @@ createServer((req, res) => {
   if (!existsSync(file) || !statSync(file).isFile()) { res.writeHead(404).end('not found'); return; }
   res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
   createReadStream(file).pipe(res);
-}).listen(port, '0.0.0.0', () => console.log(`Repo Atlas (merged build) → http://0.0.0.0:${port}`));
+}).listen(port, '0.0.0.0', () => console.log(`Repo Atlas → http://0.0.0.0:${port}`));

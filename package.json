@@ -1,9 +1,9 @@
 {
-  "name": "repo-atlas-amalgam",
+  "name": "repo-atlas",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Repo Atlas — merged build: the Vite single-file stack with the template build's provenance discipline. Ten repositories, no database, no server.",
+  "description": "Repo Atlas - the template. Point it at any GitHub repository and it produces an evidence-linked atlas, a criteria-layer verdict and an ordered pathway to production. No server, no database, one dist/index.html.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
