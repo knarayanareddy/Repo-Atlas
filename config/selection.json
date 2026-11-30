@@ -298,5 +298,55 @@
     "name": "whispering-grove",
     "bucket": "browser game with a render loop (JavaScript)",
     "reason": "Written before scanning, from GitHub metadata only: ~138 KB JavaScript, no licence, no workflows, no homepage, 'A maplestory inspired action game'. The only game in any batch. Every other subject is a dashboard, a document tree or a service; a game has a frame loop and asset pipeline, which the architecture map has never had to represent. Expected a map that looks different, and that is the point."
+  },
+  {
+    "name": "3Dinterface-",
+    "bucket": "genuinely empty repository",
+    "reason": "Written before scanning, from GitHub metadata only: 0 KB, no detected language, and the contents endpoint returns 404 'This repository is empty'. It is the ONLY such repository in the portfolio: of the seven repositories that report 0 KB, the other six each contain exactly one README.md (checked individually). The scanner has a unit test asserting that an empty repository gets stage 'unknown' and never a guess. This is that test against a real subject. Expected: stage unknown, an empty map, and nothing invented."
+  },
+  {
+    "name": "falvid",
+    "bucket": "single-README repository (the minimum non-empty case)",
+    "reason": "Written before scanning, from GitHub metadata only: 0 KB reported size, no detected language, and exactly one file at the root - README.md. Six repositories in the portfolio are in this state. The floor for a documents map: one document, no links to follow, no code. Expected spec only. Between this and 3Dinterface- the batch brackets the difference between 'nothing there' and 'one document', which must not collapse into the same answer."
+  },
+  {
+    "name": "propulsor-operability",
+    "bucket": "design-stage framework, smallest non-empty repository",
+    "reason": "Written before scanning, from GitHub metadata only: ~14 KB, no detected language, no workflows, no homepage, no licence, 'Design-stage framework for installed fan/compressor resp...'. The smallest non-empty repository in the portfolio. Expected spec only with a documents map, like cryogenic-systems but an order of magnitude smaller. Tests whether the stage ladder still has a floor when there is almost nothing to read."
+  },
+  {
+    "name": "rocketboard-ai-guide",
+    "bucket": "most pipelines in the portfolio (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~4 MB TypeScript, no licence, homepage on Vercel, 9 open issues, created 2026-03-08 (the oldest repository in the portfolio), and NINE workflows: ci, db-types-check, edge-security, frontend-ci, mcp-smoke-test, pr-checklist-reminder, rag-regression, verify-tech-docs, vscode-extension. That is more pipelines than dreamswarm's seven, which was previously the most. Tests how the criteria layer behaves when nearly every recommendation already has a pipeline, and whether a repository with that much CI is still allowed to have gaps."
+  },
+  {
+    "name": "ClimaProtect",
+    "bucket": "supply-chain instrumented repository (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~15 MB TypeScript, no licence, homepage on a Cloudflare Workers domain, and five workflows including SBOM.YML, CODEQL-ANALYSIS.YML and SECURITY-GATE.YML alongside ci.yml and deploy-pages.yml. Described as 'Solana-native climate-risk evidence, verifiable rainfall...'. The only repository in the portfolio with an SBOM job or a CodeQL job, so it is the test of whether supply-chain instrumentation that already exists is recognised rather than recommended again. The verifiability claim is a claim."
+  },
+  {
+    "name": "SAAF-circuit-breaker",
+    "bucket": "large repository with many open issues (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~35 MB TypeScript, no licence, no description, GitHub Pages homepage, one workflow (test.yml), and 9 open issues. Part of the same SAAF family as the already-scanned saaf-audit, which tests whether two related repositories stay separate subjects. A test.yml workflow exists but no test results are observable: the scanner must not infer that tests pass."
+  },
+  {
+    "name": "Guardian",
+    "bucket": "self-custody wallet (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~5 MB TypeScript, no licence, no homepage, one workflow (ci.yml), 1 open issue, described as a 'self-driving wallet\" that is (a) policy-bound, (b) audit...'. The first subject whose entire premise is holding keys. Tests secret handling and the client-side facet where the consequence of a leak is financial, and whether policy-bound and auditable are treated as claims."
+  },
+  {
+    "name": "communal-creature",
+    "bucket": "most open issues in the portfolio (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~1.4 MB TypeScript, NOASSERTION licence, no workflows, no homepage, 11 open issues - more than any other repository here - created 2026-07-14, 'Each subreddit post spawns one shared organism. Every re...'. Open issues are metadata the scanner can see but cannot interpret: 11 open issues is not evidence of poor health or of active maintenance. Tests that the number is reported without a judgement attached."
+  },
+  {
+    "name": "Magpie",
+    "bucket": "GitHub Pages enabled with no recorded URL (Python)",
+    "reason": "Written before scanning, from GitHub metadata only: ~786 KB Python, no licence, no workflows, and has_pages=true with NO homepage field. One of six repositories in the portfolio in that state. A Pages setting is a configuration, not evidence that anything is deployed and reachable, so this must not reach deployed/in use on has_pages alone. If it does, that is a bug in the stage rules."
+  },
+  {
+    "name": "3dexperimentation",
+    "bucket": "large repository with no description (TypeScript)",
+    "reason": "Written before scanning, from GitHub metadata only: ~35 MB TypeScript, no licence, no description, GitHub Pages homepage, one workflow (pages.yml). Large, deployed and silent about itself. Tests that the map, the summary and the node explanations come entirely from the tree when the author has written nothing, and that the absence of a description is reported as an absence rather than filled in."
   }
 ]
