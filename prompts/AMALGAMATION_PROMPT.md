@@ -354,7 +354,7 @@ machine-readable rule source; counts are what was actually counted.
 | **API design** | Spectral | `stoplightio/spectral` — `packages/` monorepo, 11 packages | **Yes** for OpenAPI documents; n/a for repos without one. |
 | **Security patterns, multi-language** | Semgrep rules | `semgrep/semgrep-rules` — `python/` alone has **23 category directories** | **Yes** — static. Overlaps `saaf-tripwire`; prefer tripwire where both apply, since its rules carry provenance. |
 | **UI / UX / DX review (human)** | Front-End-Checklist | `thedaviddias/Front-End-Checklist` | A checklist, not a scanner. Use it to word UI and UX pathway items. |
-| **Project hygiene** | OpenSSF Baseline | see §9 — **64 controls**, each demanding a justification link or an explicit N/A | **Yes** — and it is the best fit for the work-order format. |
+| **Project hygiene** | OpenSSF Baseline | see §9 — **64 controls**, each demanding a justification link or an explicit N/A | **Yes** — and it is the best fit for the pathway format. |
 
 **The rule that keeps this honest:** an instrument that needs a running application — Lighthouse,
 axe-core — cannot be evaluated by a static scanner. Never report a result you did not obtain. Such
@@ -418,9 +418,9 @@ is stated — do not present un-fetched material as verified.
 
 | Method | Source | Reachable | Worth adding? |
 | --- | --- | --- | --- |
-| **OpenSSF Baseline (OSPS controls)** | `coreinfrastructure/best-practices-badge`, `criteria/baseline_criteria.yml` | **Yes** — 43,772 B, machine-readable | **Yes — highest value.** 64 controls: 24 / 19 / 21 across `baseline-1/2/3`. Each carries `met_url_required`, `na_allowed`, `na_justification_required` — i.e. it demands a justification link or an explicit not-applicable reason. That is exactly this project's evidence model, so it maps onto the work order almost for free. IDs look like `osps_ac_03_01` ("a direct commit on the primary branch requires an enforced review"). |
+| **OpenSSF Baseline (OSPS controls)** | `coreinfrastructure/best-practices-badge`, `criteria/baseline_criteria.yml` | **Yes** — 43,772 B, machine-readable | **Yes — highest value.** 64 controls: 24 / 19 / 21 across `baseline-1/2/3`. Each carries `met_url_required`, `na_allowed`, `na_justification_required` — i.e. it demands a justification link or an explicit not-applicable reason. That is exactly this project's evidence model, so it maps onto the pathway almost for free. IDs look like `osps_ac_03_01` ("a direct commit on the primary branch requires an enforced review"). |
 | **OpenSSF Scorecard** | `ossf/scorecard`, `docs/checks.md` | **Yes** — 46,550 B | Already partly covered. The 20 checks, fetched fresh: Binary-Artifacts, Branch-Protection, CI-Tests, CII-Best-Practices, Code-Review, Contributors, Dangerous-Workflow, Dependency-Update-Tool, Fuzzing, License, Maintained, Packaging, Pinned-Dependencies, SAST, SBOM, Security-Policy, Signed-Releases, Token-Permissions, Vulnerabilities, Webhooks. Classify each honestly as file-observable (Binary-Artifacts, Dangerous-Workflow, SBOM, License, Security-Policy, Pinned-Dependencies, Token-Permissions, Dependency-Update-Tool), API-observable (CI-Tests, Maintained, Contributors, Code-Review, SAST, Fuzzing, Vulnerabilities, Packaging, Signed-Releases, Webhooks), or **unknowable with this token** — Branch-Protection returns 403, verified. |
-| **OWASP ASVS 5.0** | `OWASP/ASVS`, `5.0/docs_en/…flat.json` | **Yes** — 162,870 B | **As a checklist, not a scan.** 345 requirements: L1 70, L2 183, L3 92, across 16 chapters. Most need a running application or human code review and must not be reported from a static scan. The ones that are statically checkable are mostly `Configuration` (21) and the documentation-shaped ones. Use ASVS to word work-order items, and mark the rest out of scope. |
+| **OWASP ASVS 5.0** | `OWASP/ASVS`, `5.0/docs_en/…flat.json` | **Yes** — 162,870 B | **As a checklist, not a scan.** 345 requirements: L1 70, L2 183, L3 92, across 16 chapters. Most need a running application or human code review and must not be reported from a static scan. The ones that are statically checkable are mostly `Configuration` (21) and the documentation-shaped ones. Use ASVS to word pathway items, and mark the rest out of scope. |
 | **Twelve-Factor** | `adamwiggins/12factor`, `content/*.md` | **Yes** — the original site source | Partially. `config`, `logs`, `build-release-run`, `disposability`, `dev-prod-parity` are checkable from files and CI; the rest need runtime behaviour. Useful for the `deployed/in use` rung, which is currently the weakest-defined rung. |
 | **SLSA** | `slsa-framework/slsa` | Repo reachable; spec path not found | Only the statically visible part: pinned dependencies, provenance-producing workflows, no binaries committed. Do not claim a SLSA level — build provenance needs attestation data, not files. |
 | **Google SRE PRR** | `sre.google` | **No — 000** | Already borrowed on the owner's summary. `captn3m0/google-sre-ebook` on GitHub ships generator scripts and metadata but **no chapter text**, so the primary wording could not be checked. Keep the dimensions; label the source as owner-supplied. |
@@ -451,7 +451,7 @@ whether the current approach is already better. Assessed one by one:
 | **OpenSSF Scorecard & DORA** | ~7 of 20 checks as equivalents; 1 of 4 DORA metrics | **Expand modestly.** Add the three cheap file-observable checks (Binary-Artifacts, Dangerous-Workflow, SBOM), add PR lead time, and add the OpenSSF Baseline controls from §9 — that last one adds more actionable coverage than the other three combined. |
 
 The expansion worth doing is therefore not more map chrome. It is: C4 depth, the gate-per-dimension,
-the OpenSSF Baseline controls, and the work order. Those four change what a reader can *do* with the
+the OpenSSF Baseline controls, and the pathway. Those four change what a reader can *do* with the
 atlas.
 
 ---
@@ -541,6 +541,6 @@ Plus:
 ## 15. Definition of done
 
 One template, committed, that another agent could point at an eleventh repository and get a correct
-atlas from; the eleven-repo atlas built from it and passing every check above; and a short report
+atlas from; the ten-repo atlas built from it and passing every check above; and a short report
 stating what the scan could and could not establish — including every repository where the honest
 answer is "unknown".
