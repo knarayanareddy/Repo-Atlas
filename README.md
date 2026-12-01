@@ -17,11 +17,16 @@ fails otherwise. The template is the deliverable; the ten-repository atlas in `s
 ```bash
 npm install
 npm run scan -- --only sdlc-framework,toolscour,AI-Daily,AI-Arsenal,Aeroscribe,openagent,Invitz,Hive,edge-hybrid-agent,cryogenic-systems --out src/data/atlas.json
+npm run scan -- --append --only teachme --out src/data/atlas.json   # merge a new batch in; everything else is carried over byte-for-byte
 npm run restamp        # stamp provenance (a no-op on freshly scanned data)
 npm run check          # typecheck → test → validate → render-check → build
 ```
 
-`npm run check` is the whole gate: `tsc --noEmit`, 28 scanner tests, the nine-check validator, the render check and
+A scan replaces `src/data/atlas.json` unless `--append` is given: with it, the repositories scanned in this run
+replace same-named entries, all others are carried over unchanged, and `selection`, `catalog` and `evidenceCheck`
+are recomputed over the merged atlas (`scanner/lib/append.mjs`).
+
+`npm run check` is the whole gate: `tsc --noEmit`, 39 scanner tests, the nine-check validator, the render check and
 `vite build`. The individual stages are `npm run typecheck`, `test`, `validate`, `render-check`, `build`;
 `node scripts/smoke-ui.mjs` (757 assertions over every view, panel and C4 level) runs separately.
 

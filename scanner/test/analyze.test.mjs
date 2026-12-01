@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { analyzeRepo } from '../lib/analyze.mjs';
 import * as P from '../lib/parse.mjs';
 import { deriveComponents } from '../lib/graph.mjs';
+import { countRepoRefs, mergeAtlas } from '../lib/append.mjs';
 
 /** Build an in-memory fake "source" so no network or git is needed. */
 function fake(files, extra = {}) {
@@ -308,4 +309,175 @@ test('provenance: a full analysis never leaves an observed finding without a ref
       Object.values(o).forEach(walk);
     }
   })(a);
+});
+
+// ---------------------------------------------------------------------------
+// --append: incremental merging (scanner/lib/append.mjs)
+// ---------------------------------------------------------------------------
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const TEST_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+/** A minimal analysed repository carrying exactly `n` citations, all pointing at README.md. */
+function miniRepo(name, n = 2, extra = {}) {
+  return {
+    name,
+    scan: { date: '2026-03-01T00:00:00Z', commit: null, method: 'test', treeFiles: 1, sourceFiles: 0, history: {} },
+    summary: { headline: name, cites: Array.from({ length: n }, (_, i) => ({ path: 'README.md', start: i + 1 })) },
+    stage: { value: 'prototype', confidence: 'medium', why: 'test', signals: [], wouldChange: [], caveat: 'test' },
+    readiness: {}, architecture: {}, delivery: {}, endpoints: {}, c4: {}, pathway: [], scorecard: [],
+    ...extra,
+  };
+}
+
+function miniAtlas(repos, over = {}) {
+  return {
+    schema: 2,
+    generatedAt: '2026-03-01T00:00:00Z',
+    tool: { name: 'repo-atlas', version: '0.2.0' },
+    profile: { user: 'me', url: 'https://github.com/me' },
+    discovery: { mode: 'api', authenticated: false, fetchedAt: '2026-03-01T00:00:00Z', apiRemaining: 1, total: 2, owned: 2, forks: 0, private: 0, archived: 0, limitations: [] },
+    selection: { target: 2, method: 'curated', count: repos.length, failures: [] },
+    evidenceCheck: { refs: repos.reduce((s, r) => s + countRepoRefs(r, null).refs, 0), invalid: 0 },
+    floorplan: null,
+    criteria: { tripwire: { rules: [] } },
+    catalog: repos.map((r) => ({ name: r.name, language: null, selected: true })),
+    repos,
+    ...over,
+  };
+}
+
+/** Options describing "this run" for a merge: one discovery, one catalogue, no failures. */
+function mergeOpts(fresh, over = {}) {
+  return {
+    freshCounts: new Map(fresh.map((r) => [r.name, countRepoRefs(r, new Set(['README.md']))])),
+    discovery: { mode: 'api', authenticated: false, fetchedAt: '2026-03-02T00:00:00Z', apiRemaining: 2, total: 3, owned: 3, forks: 0, private: 0, archived: 0, limitations: [] },
+    selection: { target: 2, method: 'curated' },
+    failures: [],
+    catalog: ['one', 'two', 'three'].map((name) => ({ name, language: null, selected: false })),
+    generatedAt: '2026-03-02T00:00:00Z',
+    floorplan: null,
+    criteria: { tripwire: { rules: [] } },
+    schema: 2,
+    ...over,
+  };
+}
+
+test('append: a carried-over repository is byte-stable and keeps its position', () => {
+  const previous = miniAtlas([miniRepo('one'), miniRepo('two')]);
+  const before = previous.repos.map((r) => JSON.stringify(r));
+  const { atlas, report } = mergeAtlas(previous, [miniRepo('three')], mergeOpts([miniRepo('three')]));
+
+  assert.equal(atlas.repos.length, 3);
+  assert.deepEqual(atlas.repos.map((r) => r.name), ['one', 'two', 'three']);
+  assert.equal(JSON.stringify(atlas.repos[0]), before[0], 'carried repo one changed bytes');
+  assert.equal(JSON.stringify(atlas.repos[1]), before[1], 'carried repo two changed bytes');
+  assert.equal(report.carried, 2);
+  assert.equal(report.added, 1);
+  assert.equal(report.replaced, 0);
+});
+
+test('append: a re-scanned repository replaces its entry in place, without moving the others', () => {
+  const previous = miniAtlas([miniRepo('one'), miniRepo('two', 2)]);
+  const rescanned = miniRepo('two', 5, { stage: { value: 'pilot/beta', confidence: 'high', why: 're-scanned', signals: [], wouldChange: [], caveat: 'test' } });
+  const { atlas, report } = mergeAtlas(previous, [rescanned], mergeOpts([rescanned]));
+
+  assert.deepEqual(atlas.repos.map((r) => r.name), ['one', 'two']);
+  assert.equal(atlas.repos[1].summary.cites.length, 5, 'replacement did not take effect');
+  assert.equal(atlas.repos[1].stage.value, 'pilot/beta');
+  assert.equal(report.replaced, 1);
+  assert.equal(report.added, 0);
+  assert.equal(report.carried, 1);
+});
+
+test('append: evidenceCheck is recomputed over the whole merged atlas, not just this run', () => {
+  const previous = miniAtlas([miniRepo('one', 3), miniRepo('two', 4)]);
+  assert.equal(previous.evidenceCheck.refs, 7);
+  const fresh = [miniRepo('three', 5)];
+  const { atlas } = mergeAtlas(previous, fresh, mergeOpts(fresh));
+
+  const expected = atlas.repos.reduce((s, r) => s + countRepoRefs(r, null).refs, 0);
+  assert.equal(atlas.evidenceCheck.refs, 12);
+  assert.equal(atlas.evidenceCheck.refs, expected, 'total is not the sum over merged repos');
+  assert.equal(atlas.evidenceCheck.invalid, 0);
+  assert.deepEqual(atlas.evidenceCheck.scanned, { repos: 1, refs: 5, invalid: 0 });
+  assert.equal(atlas.evidenceCheck.carried.repos, 2);
+  assert.equal(atlas.evidenceCheck.carried.refs, 7);
+  assert.equal(atlas.selection.count, 3, 'selection.count must describe the merged atlas');
+});
+
+test('append: catalog "selected" is recomputed over the merged set', () => {
+  const previous = miniAtlas([miniRepo('one'), miniRepo('two')]);
+  const fresh = [miniRepo('three')];
+  const { atlas } = mergeAtlas(previous, fresh, mergeOpts(fresh));
+
+  assert.deepEqual(atlas.catalog.map((c) => [c.name, c.selected]), [['one', true], ['two', true], ['three', true]]);
+});
+
+test('append: the merged file records that it was merged, and why carried repos cannot be re-verified', () => {
+  const previous = miniAtlas([miniRepo('one')]);
+  const fresh = [miniRepo('two')];
+  const { atlas } = mergeAtlas(previous, fresh, mergeOpts(fresh));
+
+  assert.equal(atlas.evidenceCheck.merged, true);
+  assert.equal(atlas.generatedAt, '2026-03-02T00:00:00Z');
+  const note = atlas.discovery.limitations.find((l) => l.startsWith('--append:'));
+  assert.ok(note, 'no carry-over limitation recorded');
+  assert.match(note, /1 of 2 repositories are carried over unchanged/);
+});
+
+test('append: refuses to merge over an atlas that already reports invalid citations', () => {
+  const previous = miniAtlas([miniRepo('one')], { evidenceCheck: { refs: 3, invalid: 2 } });
+  const fresh = [miniRepo('two')];
+  assert.throws(() => mergeAtlas(previous, fresh, mergeOpts(fresh)), /cannot be attributed per repository/);
+});
+
+test('append: refuses to merge across schema versions', () => {
+  const previous = miniAtlas([miniRepo('one')], { schema: 1 });
+  const fresh = [miniRepo('two')];
+  assert.throws(() => mergeAtlas(previous, fresh, mergeOpts(fresh)), /refusing to merge schema 1 into schema 2/);
+});
+
+test('append: a previous failure stays listed only while its repository is still missing', () => {
+  const previous = miniAtlas([miniRepo('one')], { selection: { target: 2, method: 'curated', count: 1, failures: [{ name: 'two', error: 'boom' }, { name: 'gone', error: 'nope' }] } });
+  const fresh = [miniRepo('two')];
+  const { atlas } = mergeAtlas(previous, fresh, mergeOpts(fresh, { failures: [{ name: 'three', error: 'also boom' }] }));
+
+  assert.deepEqual(atlas.selection.failures.map((f) => f.name), ['three', 'gone'], 'two was scanned successfully, so its old failure is stale');
+});
+
+test('countRepoRefs: without a tree it counts but does not claim to have verified anything', () => {
+  const repo = miniRepo('x', 1);
+  repo.summary.cites.push({ path: 'never/inspected.js' });
+
+  const unverified = countRepoRefs(repo, null);
+  assert.equal(unverified.refs, 2);
+  assert.equal(unverified.invalid, 0);
+  assert.equal(unverified.verifiable, false);
+
+  const verified = countRepoRefs(repo, new Set(['README.md']));
+  assert.equal(verified.refs, 2);
+  assert.equal(verified.invalid, 1, 'a path outside the inspected tree must count as invalid');
+  assert.equal(verified.verifiable, true);
+});
+
+test('countRepoRefs: file-listing entries are not citations', () => {
+  const repo = miniRepo('x', 0);
+  repo.summary.files = [
+    { path: 'a.js', lines: 10 },
+    { path: 'b.js', mod: '100644' },
+    { path: 'c.js', method: 'git-history' },
+    { path: 'd.js' },
+  ];
+  assert.equal(countRepoRefs(repo, new Set(['d.js'])).refs, 1);
+});
+
+test('countRepoRefs: the refactored walk still reproduces the shipped atlas total', () => {
+  const file = path.join(TEST_ROOT, 'src/data/atlas.json');
+  if (!fs.existsSync(file)) return; // nothing generated yet
+  const atlas = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const refs = atlas.repos.reduce((s, r) => s + countRepoRefs(r, null).refs, 0);
+  assert.equal(refs, atlas.evidenceCheck.refs, 'the recount disagrees with the number the scan recorded');
 });
