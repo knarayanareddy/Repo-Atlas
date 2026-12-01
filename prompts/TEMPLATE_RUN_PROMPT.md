@@ -39,11 +39,20 @@ present it as the whole set.
 
 ```bash
 npm install
-npm run scan -- --only repo-a,repo-b --out src/data/atlas.json   # add to the existing atlas
+npm run scan -- --only repo-a,repo-b --out src/data/atlas.json   # REPLACES src/data/atlas.json
+npm run scan -- --append --only repo-c --out src/data/atlas.json # MERGES repo-c into the existing atlas
 npm run scan -- --offline --only repo-a                          # skip discovery, reuse scanner/cache/repos.json
 npm run restamp            # stamp provenance; a no-op on freshly scanned data
-npm run check              # typecheck → 28 tests → 9-check validator → render-check → vite build
+npm run check              # typecheck → 39 tests → 9-check validator → render-check → vite build
 ```
+
+A scan without `--append` replaces the output file, so `--only <the new ten>` on its own would delete
+every repository scanned earlier. To grow the atlas a batch at a time, use `--append`: repositories
+analysed by this run replace any entry with the same name, every other entry is carried over
+byte-for-byte, and `selection`, `catalog` and `evidenceCheck` are recomputed over the merged file
+(`scanner/lib/append.mjs`). `--append` refuses to run if the existing atlas reports any invalid
+citation or was written against a different schema version — re-scan rather than merge over that.
+Either way the whole atlas must satisfy `npm run check` afterwards, not just the new batch.
 
 `npm run check` is the gate. It must exit `0`. If it does not, you are not finished — fix the cause,
 do not relax the check.
@@ -99,7 +108,7 @@ a reason to edit the prediction afterwards.
 
 ## 5. What "done" looks like
 
-- [ ] `npm run check` exits `0`: `tsc` clean, 28 tests passing, validator **9/9 ok**, render-check
+- [ ] `npm run check` exits `0`: `tsc` clean, 39 tests passing, validator **9/9 ok**, render-check
       covering every repository, `vite build` producing `dist/index.html`.
 - [ ] `evidenceCheck.invalid === 0`.
 - [ ] `npm run restamp` reports "already fully stamped; no change".

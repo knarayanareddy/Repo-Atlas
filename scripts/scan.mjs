@@ -1,11 +1,17 @@
 #!/usr/bin/env node
 // Repo Atlas scanner CLI.  Usage:
-//   node scripts/scan.mjs [--user knarayanareddy] [--count 10] [--only a,b,c] [--auto] [--offline] [--out src/data/atlas.json]
+//   node scripts/scan.mjs [--user knarayanareddy] [--count 10] [--only a,b,c] [--auto] [--offline] [--append] [--out src/data/atlas.json]
 //
 // 1. Discover accessible repositories (GitHub REST API; uses GITHUB_TOKEN / GH_TOKEN / `gh auth token` if present).
 // 2. Select repositories (config/selection.json, topped up automatically if some aren't accessible).
 // 3. Inspect each read-only via a partial git clone + static file reads (scanner/lib/*).
 // 4. Write the result as JSON that the React app bundles. Nothing in analysed repos is executed or modified.
+//
+// Without --append the output file is REPLACED, so --only <new ten> would drop every repository
+// scanned earlier. With --append the freshly analysed repositories are merged into the existing
+// file: same-named entries are replaced, all others are carried over byte-for-byte, and the
+// envelope (selection, catalog, evidenceCheck) is recomputed over the merged atlas. See
+// scanner/lib/append.mjs for the invariants that merge has to hold.
 //
 // The token is used only server-side here, passed to git via environment variables, never printed or written.
 import fs from 'node:fs';
@@ -15,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { openRepo } from '../scanner/lib/source.mjs';
 import { analyzeRepo, SCHEMA_VERSION } from '../scanner/lib/analyze.mjs';
 import { criteriaCatalog } from '../scanner/lib/criteria.mjs';
+import { countRepoRefs, mergeAtlas } from '../scanner/lib/append.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -143,6 +150,7 @@ async function main() {
 
   const results = [];
   const failures = [];
+  const freshCounts = new Map();
   let invalidRefs = 0, totalRefs = 0;
   for (const p of picks) {
     const meta = byName.get(p.name);
@@ -153,14 +161,12 @@ async function main() {
     if (!src.ok) { failures.push({ name: meta.name, error: src.error }); log('  failed:', src.error); continue; }
     try {
       const a = analyzeRepo(meta, src);
-      const tree = new Set(a._validation.tree);
-      (function walk(o) {
-        if (Array.isArray(o)) return o.forEach(walk);
-        if (o && typeof o === 'object') {
-          if (typeof o.path === 'string' && !('method' in o) && !('mod' in o) && !('lines' in o)) { totalRefs++; if (!tree.has(o.path)) invalidRefs++; }
-          Object.values(o).forEach(walk);
-        }
-      })({ s: a.summary, st: a.stage, r: a.readiness, a: a.architecture, d: a.delivery, e: a.endpoints, c4: a.c4, p: a.pathway, sc: a.scorecard });
+      // Citation counts for this repository, measured against the tree actually inspected. The same
+      // function recounts carried-over repositories at merge time, so one implementation covers both.
+      const counts = countRepoRefs(a, new Set(a._validation.tree));
+      totalRefs += counts.refs;
+      invalidRefs += counts.invalid;
+      freshCounts.set(a.name, counts);
       delete a._validation;
       a.dora.leadTime = await prLeadTime(owner, meta.name, token);
       a.selection = { reason: p.reason, bucket: p.bucket || null };
@@ -174,26 +180,50 @@ async function main() {
 
   const floorplan = fs.existsSync(path.join(ROOT, 'config/floorplan.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'config/floorplan.json'), 'utf8')) : null;
   const selectedNames = new Set(results.map((r) => r.name));
-  const atlas = {
-    schema: SCHEMA_VERSION,
-    generatedAt: new Date().toISOString(),
-    tool: { name: 'repo-atlas', version: '0.2.0' },
-    profile: { user: USER, url: `https://github.com/${USER}?tab=repositories` },
-    discovery: {
-      mode: disc.mode, authenticated: !!disc.authenticated, fetchedAt: disc.fetchedAt, apiRemaining: disc.apiRemaining,
-      total: repos.length, owned: repos.filter((r) => !r.fork).length, forks: repos.filter((r) => r.fork).length, private: repos.filter((r) => r.private).length, archived: repos.filter((r) => r.archived).length,
-      limitations: disc.limitations,
-    },
-    selection: { target: COUNT, method, count: results.length, failures },
-    evidenceCheck: { refs: totalRefs, invalid: invalidRefs },
-    floorplan,
-    criteria: criteriaCatalog(),
-    catalog: repos.map((r) => ({ name: r.name, description: r.description, language: r.language, sizeKB: r.size, pushedAt: r.pushed_at, fork: r.fork, private: r.private, archived: r.archived, stars: r.stargazers_count, url: r.html_url, selected: selectedNames.has(r.name) })),
-    repos: results,
+  const generatedAt = new Date().toISOString();
+  const discoveryBlock = {
+    mode: disc.mode, authenticated: !!disc.authenticated, fetchedAt: disc.fetchedAt, apiRemaining: disc.apiRemaining,
+    total: repos.length, owned: repos.filter((r) => !r.fork).length, forks: repos.filter((r) => r.fork).length, private: repos.filter((r) => r.private).length, archived: repos.filter((r) => r.archived).length,
+    limitations: disc.limitations,
   };
+  const catalog = repos.map((r) => ({ name: r.name, description: r.description, language: r.language, sizeKB: r.size, pushedAt: r.pushed_at, fork: r.fork, private: r.private, archived: r.archived, stars: r.stargazers_count, url: r.html_url, selected: selectedNames.has(r.name) }));
+  const criteria = criteriaCatalog();
+
+  let atlas;
+  let mergedReport = null;
+  if (flag('append')) {
+    if (!fs.existsSync(OUT)) throw new Error(`--append: no existing atlas at ${path.relative(ROOT, OUT)} to append to. Run a scan without --append first.`);
+    const previous = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    const merged = mergeAtlas(previous, results, {
+      freshCounts, discovery: discoveryBlock, selection: { target: COUNT, method }, failures,
+      catalog, generatedAt, floorplan, criteria, schema: SCHEMA_VERSION,
+    });
+    atlas = merged.atlas;
+    mergedReport = merged.report;
+  } else {
+    atlas = {
+      schema: SCHEMA_VERSION,
+      generatedAt,
+      tool: { name: 'repo-atlas', version: '0.2.0' },
+      profile: { user: USER, url: `https://github.com/${USER}?tab=repositories` },
+      discovery: discoveryBlock,
+      selection: { target: COUNT, method, count: results.length, failures },
+      evidenceCheck: { refs: totalRefs, invalid: invalidRefs },
+      floorplan,
+      criteria,
+      catalog,
+      repos: results,
+    };
+  }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(atlas));
-  log(`wrote ${path.relative(ROOT, OUT)} (${(fs.statSync(OUT).size / 1024).toFixed(0)} KB): ${results.length} analysed, ${failures.length} failed, ${invalidRefs}/${totalRefs} invalid refs`);
+  if (mergedReport) {
+    log(`appended to ${path.relative(ROOT, OUT)} (${(fs.statSync(OUT).size / 1024).toFixed(0)} KB): ${mergedReport.total} repos in the atlas — ${mergedReport.added} added, ${mergedReport.replaced} replaced, ${mergedReport.carried} carried over unchanged; ${mergedReport.invalid}/${mergedReport.refs} invalid refs across the merged file`);
+    if (mergedReport.addedNames.length) log(`  added:    ${mergedReport.addedNames.join(', ')}`);
+    if (mergedReport.replacedNames.length) log(`  replaced: ${mergedReport.replacedNames.join(', ')}`);
+  } else {
+    log(`wrote ${path.relative(ROOT, OUT)} (${(fs.statSync(OUT).size / 1024).toFixed(0)} KB): ${results.length} analysed, ${failures.length} failed, ${invalidRefs}/${totalRefs} invalid refs`);
+  }
   if (disc.limitations.length) log('limitations:\n  - ' + disc.limitations.join('\n  - '));
   if (results.some((r) => r.private)) log('NOTE: output contains private-repository analysis. Do not publish it.');
 }
